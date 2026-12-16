@@ -3,7 +3,8 @@ import type { ShapeProvider } from './ShapeProvider.js';
 export class ShapeFactory {
   constructor(private readonly providers: ReadonlyMap<string, ShapeProvider>) {}
   fromArguments(type: string, id: string, parameters: readonly string[]): Shape {
-    return this.checked(this.provider(type).create(id, parameters), type, id);
+    const provider = this.provider(type);
+    return this.checked(provider.create(id, parameters), type, id, provider.element ?? type);
   }
   fromAttributes(
     tag: string,
@@ -12,14 +13,16 @@ export class ShapeFactory {
     text = '',
   ): Shape {
     const marker = attributes['data-kind'];
-    const type = marker && this.providers.get(marker)?.element === tag ? marker : tag;
-    const result = this.checked(this.provider(type).restore(id, attributes, text), type, id);
-    if (result.tag !== tag) throw new Error('invalid element: ' + type);
-    return result;
+    const marked = marker ? this.providers.get(marker) : undefined;
+    const provider = marked?.element ? marked : this.provider(tag);
+    if ((provider.element ?? provider.name) !== tag)
+      throw new Error('invalid element: ' + provider.name);
+    return this.checked(provider.restore(id, attributes, text), provider.name, id, tag);
   }
-  private checked(shape: Shape, type: string, id: string): Shape {
+  private checked(shape: Shape, type: string, id: string, tag: string): Shape {
     if (shape?.id !== id || shape.kind !== type || shape.parent)
       throw new Error('invalid shape: ' + type);
+    if (shape.tag !== tag) throw new Error('invalid element: ' + type);
     return shape;
   }
   private provider(type: string): ShapeProvider {

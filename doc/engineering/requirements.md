@@ -66,3 +66,5 @@ v0.2.0 候选 d6209fa 在 Node 22/24 干净检出通过 71 项检查及编译入
 A.1–3 → vscode/src、tests/outline.test.ts 和 [实测](../vscode.md)。CLI §1–6 → [清单、决策和回放](../README.md)，§7 → docs/metrics 和 scripts/Proof.ts。
 
 §6 独立示例补充。配置装配额外验证第三方包形态，示例与默认五个包隔离。见 [演示配置](../../examples/demo.config.json) 和 [测试](../../tests/external.test.ts)。
+
+§1、§3、§4、§5 补充检查。插件保留引用、非法匹配结果、无效撤销说明、错误 SVG 标签和多行标签见 [contracts.test.ts](../../tests/contracts.test.ts)。具体处理见 [ADR-P2-01 与 02](../README.md)。

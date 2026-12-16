@@ -67,8 +67,11 @@ export class EditorSession {
     const draft = before.clone();
     const summary = command.apply(draft);
     draft.validate();
-    command.capture(before, draft, summary);
-    this.#document = draft;
+    // A provider or attribute handler can retain a reference to a node in the draft.
+    // Only the session and history may share the committed snapshot.
+    const committed = draft.clone();
+    command.capture(before, committed, summary);
+    this.#document = committed;
     this.#revision++;
     this.#history.record(command);
     return [summary];

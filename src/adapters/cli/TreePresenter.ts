@@ -7,11 +7,12 @@ export class TreePresenter implements DocumentPresenter {
   constructor(private readonly decorators: readonly TreeDecorator[] = []) {}
   tree(document: SvgDocument, id?: string, saved = document): readonly string[] {
     const tags = this.decorators.map((d) => d.prepare(document, saved));
+    if (tags.some((tag) => typeof tag !== 'function')) throw new Error('invalid tree tag');
     const suffix = (shape?: Shape) =>
       tags
         .map((tag) => {
           const value = tag(shape);
-          if (typeof value !== 'string' || /[\r\n]/.test(value))
+          if (typeof value !== 'string' || /[\r\n\u2028\u2029]/.test(value))
             throw new Error('invalid tree tag');
           return value ? ' ' + value : '';
         })
