@@ -1,6 +1,6 @@
 {
   "name": "advanced-software-development-lab1-svg-editor",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "高级软件开发技术 Lab1 — SVG CLI editor",
@@ -17,12 +17,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "tsx --test tests/*.test.ts",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run replay",
     "benchmark": "node --expose-gc --import tsx scripts/Benchmark.ts",
     "visual:check": "tsx scripts/VisualCheck.ts",
     "release:check": "tsx scripts/ReleaseCheck.ts",
     "build:editor": "esbuild vscode/src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=vscode/dist/extension.cjs",
-    "metrics": "tsx scripts/Metrics.ts"
+    "metrics": "tsx scripts/Metrics.ts",
+    "replay": "tsx scripts/Replay.ts",
+    "proof": "tsx scripts/Proof.ts"
   },
   "dependencies": {
     "fast-xml-parser": "5.11.2"

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { delimiter, dirname, join, resolve } from 'node:path';
 
 export class ReleaseCheck {
   static async capture(
@@ -44,22 +44,24 @@ export class ReleaseCheck {
       execFileSync('git', ['checkout', '--quiet', '--detach', commit], { cwd: checkout });
       for (const [index, executable] of runtimes.entries()) {
         const node = resolve(executable);
-        const env = { ...process.env, PATH: dirname(node) + ':' + process.env.PATH };
+        const env = { ...process.env, PATH: dirname(node) + delimiter + process.env.PATH };
+        const npm = process.env.npm_execpath;
+        assert.ok(npm, 'invoke through npm run release:check');
         const version = execFileSync(node, ['--version'], { encoding: 'utf8' }).trim();
         const label = 'node-' + version.split('.')[0]!.slice(1);
         const header = 'sourceCommit: ' + commit + '\nnode: ' + version + '\n';
         if (index === 0)
           await this.capture(
-            'npm',
-            ['ci'],
+            node,
+            [npm, 'ci'],
             checkout,
             env,
             join(destination, 'install.log'),
             header,
           );
         const output = await this.capture(
-          'npm',
-          ['run', 'check'],
+          node,
+          [npm, 'run', 'check'],
           checkout,
           env,
           join(destination, label + '.log'),

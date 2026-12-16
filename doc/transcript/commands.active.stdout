@@ -1,0 +1,30 @@
+svg-editor 0.3.0 — type 'help' for commands
+[DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  a.svg
+canvas 800x600 created
+(total 0, containers 0)
+g#workflow created
+box#n1 created (g#n1 + rect#n1-rect + text#n1-label) in g#workflow
+circle#c created
+rect#b created
+text#t created
+rect#a created
+rect: 3  text: 2  circle: 1  (total 6, containers 2)
+undo: rect#a created
+[DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  a.svg
+redo: rect#a created
+rect: 3  text: 2  circle: 1  (total 6, containers 2)
+svg (800x600) *
+├── g#workflow *
+│   └── g#n1 (box) *
+│       ├── rect#n1-rect x=120 y=100 w=160 h=60 fill=#4a90d9 *
+│       └── text#n1-label (140,135) "开始" *
+├── circle#c cx=400 cy=100 r=24 *
+├── rect#b x=0 y=0 w=40 h=50 *
+├── text#t (1,2) "结束" *
+└── rect#a x=3 y=4 w=5 h=6 *

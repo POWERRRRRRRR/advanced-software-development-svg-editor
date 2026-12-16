@@ -31,3 +31,7 @@ BoxProvider 参与创建及 SVG 读回，Box 维护子部件，BoxAttributes 使
 ## P2-04b · §5 保存点
 
 ModifiedStar 按逆先序从子节点向父节点传播变化，比较保存快照而非编辑次数。tests/modified-star.test.ts 检查重置、失败保存、子树、读回和移动。
+
+## P2-05 · §6 工程核验
+
+新增四组编译后回放与逐字节预期，日志位于被测目录以外。代码装配原先使用顶层静态导入，检查发现求值异常可能先于错误边界发生，改为组合根提供类型化延迟导入，在 PluginLoader.load 内求值。对该错误增加回归测试。测试中的换行预期曾误写成两个字符，按实际终端换行修正后通过。版本统一到 0.3.0。ReleaseCheck 通过 npm_execpath 调用同一 npm 并使用平台 PATH 分隔符，支持在 Windows 上选择 Node 版本。

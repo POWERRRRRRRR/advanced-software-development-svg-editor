@@ -74,10 +74,11 @@ export class PluginLoader {
     while (!existsSync(join(dir, 'package.json')) && dirname(dir) !== dir) dir = dirname(dir);
     return { file, metadata: join(dir, 'package.json') };
   }
-  async load(config: string, entry: Entry, provided?: Plugin): Promise<void> {
+  async load(config: string, entry: Entry, provided?: () => Promise<Plugin>): Promise<void> {
     const id = entry.module;
     let name = id;
     try {
+      if (entry.enabled === false) return;
       const location = this.locate(config, id);
       if (!location || (!provided && !existsSync(location.file))) {
         this.report('error: plugin not found: ' + id);
@@ -89,7 +90,9 @@ export class PluginLoader {
       if (typeof manifest.name !== 'string' || !manifest.name.trim())
         throw new Error('invalid package name');
       name = manifest.name;
-      const plugin = provided ?? (await import(pathToFileURL(location.file).href)).default;
+      const plugin = provided
+        ? await provided()
+        : (await import(pathToFileURL(location.file).href)).default;
       if (plugin === undefined) {
         this.report('error: plugin has no default export: ' + id);
         return;

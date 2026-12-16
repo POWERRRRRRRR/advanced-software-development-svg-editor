@@ -1,3 +1,3 @@
 export class Version {
-  static readonly value = '0.2.1';
+  static readonly value = '0.3.0';
 }

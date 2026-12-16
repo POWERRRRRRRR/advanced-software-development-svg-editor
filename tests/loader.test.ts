@@ -101,3 +101,19 @@ test('Direct activation rejects incorrect categories and malformed contracts ato
   ]);
   assert.equal(editor.registry.decorators.size + editor.registry.attributes.size, 0);
 });
+
+test('Code entry: skip disabled imports and contain evaluation exceptions', async () => {
+  const editor = new Builtins();
+  const errors: string[] = [];
+  const loader = new PluginLoader(editor.registry, (s) => errors.push(s));
+  const file = process.cwd() + '/plugins.config.json';
+  const fail = async () => {
+    throw Error('broken import');
+  };
+  await loader.load(file, { module: './src/plugins/stats', enabled: false }, fail);
+  await loader.load(file, { module: './src/plugins/stats' }, fail);
+  await loader.load(file, { module: './src/plugins/dir' });
+  assert.deepEqual(errors, ['error: plugin failed to activate: @svgframe/stats (broken import)']);
+  assert.ok(editor.registry.commands.has('dir'));
+  assert.ok(!editor.registry.commands.has('stats'));
+});

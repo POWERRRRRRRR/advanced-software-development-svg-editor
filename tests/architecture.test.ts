@@ -38,6 +38,10 @@ class ArchitectureAudit {
       const visit = (node: ts.Node): void => {
         assert.ok(!ts.isSwitchStatement(node), `switch dispatch forbidden: ${path}`);
         assert.ok(!ts.isFunctionDeclaration(node), `production free function: ${path}`);
+        if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+          assert.equal(layer, 'bootstrap', 'dynamic module resolution outside composition');
+          assert.ok(['PluginLoader.ts', 'CodePlugins.ts', 'Main.ts'].includes(basename(path)));
+        }
         if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
           const specifier = node.moduleSpecifier.text;
           if (specifier.startsWith('.')) {
