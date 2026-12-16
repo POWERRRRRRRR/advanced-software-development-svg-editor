@@ -1,4 +1,4 @@
-svg-editor 0.3.0 — type 'help' for commands
+svg-editor 0.3.1 — type 'help' for commands
 canvas 800x600 created
 box#n1 created (g#n1 + rect#n1-rect + text#n1-label)
 box#n2 created (g#n2 + rect#n2-rect + text#n2-label)

@@ -1,6 +1,6 @@
 {
   "name": "advanced-software-development-svg-editor",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "高级软件开发技术 · 插件式 SVG 命令行编辑器与 VS Code 大纲扩展",

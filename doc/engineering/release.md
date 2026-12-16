@@ -70,3 +70,9 @@ v0.2.0 发布当时托管限制经再次核实：Actions 运行 40533683607 的 
 公开后恢复验证：实际 workflow_dispatch 运行 [40622461090](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/actions/runs/40622461090) 对此前 main 提交 db0b43f 执行 Ubuntu 托管 Node 22/24，两任务的 npm ci / npm run check 步骤均成功，原始 [运行响应](evidence/v0.2.1/public-ci-baseline.json) 已归档。RISK-001 对当前公开仓库不再阻塞；没有检查或修改账号账单，不能据此认定私有仓库额度已恢复。此结果不冒充 v0.2.1 新提交的托管结果，最终发布提交的自动 CI 将单独核对。
 
 v0.2.1 本地候选 `61e4a63838e11c94b55a51981b017b83f8220453` 经独立干净 clone / npm ci，在 Node 22.23.4/24.22.1 均通过 check（71/71）和普通/预览编译入口，版本输出均为 0.2.1；[汇总](evidence/v0.2.1/clean-checkout.json) 与完整日志同目录归档。最后归档提交仅修改文档/证据，代码/测试/脚本/配置与候选相同。按用户要求在本地保留分步提交，维护分支合入 main 后打注解标签 v0.2.1，再统一推送主分支与标签；实际冻结 SHA 和推送后的 CI 运行链接记录在 [版本发布页](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/releases/tag/v0.2.1)。
+
+## v0.3.1　第二阶段插件与演示
+
+课程验收保留原始标签 `p2`（0.3.0）。本次发布沿用同一仓库，用 `v0.3.1` 标记后续修复和课堂演示。版本号、锁文件、CLI 启动信息和四组回放的版本行同步更新。第一阶段兼容模式的预期输出保持原样。
+
+在完整克隆中运行 `npm ci`、`npm run check`、`npm run proof`、`npm run metrics -- p2`、`npm run metrics`，最后用 `git diff --exit-code -- docs/metrics` 检查统计结果。GitHub 自动生成的源码压缩包不含提交历史，无法复核接入提交和统计结果。具体提交及检查记录见对应版本的 GitHub Release。

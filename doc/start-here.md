@@ -13,10 +13,10 @@ Lab1 里，我们写了一个命令行编辑器，可以创建图形、修改属
 
 ## 1. 创建节点，改标题，再撤销
 
-请先安装 Git 和 Node.js，Node.js 至少需要 22.13，推荐使用 24。第一次下载项目时，在终端里依次执行以下命令。如果已经在 `feat/phase2-svg` 分支的仓库根目录里，只需执行最后两行。
+请先安装 Git 和 Node.js，Node.js 至少需要 22.13，推荐使用 24。第一次下载项目时，在终端里依次执行以下命令。如果已经检出 `v0.3.1` 并进入仓库根目录，只需执行最后两行。
 
 ```sh
-git clone --branch feat/phase2-svg https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor.git
+git clone --branch v0.3.1 https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor.git
 cd advanced-software-development-svg-editor
 npm ci
 npm run demo
@@ -132,6 +132,6 @@ flowchart TD
 - 构建后，运行 `npm run replay` 可以单独比较两种加载方式的输出。四组都通过时，`base`、`flow`、`box` 和 `commands` 后面都会显示 `OK`。
 - 在保留完整 Git 历史的仓库里运行 `npm run proof`，可以检查我们分别接入五个插件时改了哪些文件。每个插件都有两次独立提交，分别对应方式 A 和方式 B。
 
-[final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是 Lab1 原版，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是第二阶段的课程交付版。我们在交付后才加入本页的演示、`titles` 示例插件、对矩形和文字位置的保护，以及更严格的插件注册检查。复现本页操作时请使用 `feat/phase2-svg` 分支。
+[final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是 Lab1 原版，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是第二阶段的课程交付版。我们在交付后才加入本页的演示、`titles` 示例插件、对矩形和文字位置的保护，以及更严格的插件注册检查。请使用 `v0.3.1` 复现本页操作。
 
 [课程验收报告与设计决策](README.md) · [代码规模与复杂度](../docs/metrics/README.md) · [项目首页与 SVG 支持范围](../README.md)

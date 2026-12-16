@@ -70,3 +70,5 @@ A.1–3 → vscode/src、tests/outline.test.ts 和 [实测](../vscode.md)。CLI 
 §1、§3、§4、§5 补充检查。插件保留引用、非法匹配结果、无效撤销说明、错误 SVG 标签和多行标签见 [contracts.test.ts](../../tests/contracts.test.ts)。具体处理见 [ADR-P2-01 与 02](../README.md)。
 
 §3 至 §6 的[现场演示](../../scripts/Discussion.ts)比较错误编辑后的撤销、两种装配方式及关闭插件后的另存结果。[自动化测试](../../tests/external.test.ts)还会检查演示能否保留用户目录中的同名文件。
+
+§7 的课程验收入口仍为 `p2`。后续修复与现场演示统一使用 `v0.3.1`，分别保留[交付版](../../docs/metrics/delta.csv)和[演示版](../../docs/metrics/delta-current.csv)的度量。

@@ -11,7 +11,7 @@
 
 ## 运行演示
 
-请使用 `feat/phase2-svg` 分支。需要 Node.js 22.13 或更高版本，推荐使用 24。如果还没下载代码，请先看[下载步骤](doc/start-here.md)。
+本页示例使用 `v0.3.1`。需要 Node.js 22.13 或更高版本，推荐使用 24。如果还没下载代码，请先看[下载步骤](doc/start-here.md)。
 
 在仓库根目录执行以下命令。
 
@@ -84,7 +84,7 @@ stats
 
 ## 版本与验证
 
-[final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是 Phase 1 交付版，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是 Phase 2 交付版。我们在发布 `p2` 后才加入导读、`npm run demo`、独立示例插件和对 `box` 内部位置及尺寸的保护。要复现本页示例，请使用当前开发分支。
+[final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是 Phase 1 交付版，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是 Phase 2 交付版。我们在发布 `p2` 后才加入导读、`npm run demo`、独立示例插件和对 `box` 内部位置及尺寸的保护。要复现本页示例，请检出 [v0.3.1](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/v0.3.1)。
 
 运行 `npm run check` 可以检查代码、执行测试、构建项目并回放四组命令。要核对各个插件接入时改了哪些文件，请在完整克隆的仓库中运行 `npm run proof`。
 
