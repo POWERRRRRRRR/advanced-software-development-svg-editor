@@ -11,6 +11,9 @@
     },
     {
       "module": "./src/plugins/box-tag"
+    },
+    {
+      "module": "./src/plugins/modified-star"
     }
   ]
 }
