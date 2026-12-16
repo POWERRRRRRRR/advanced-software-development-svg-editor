@@ -42,7 +42,7 @@ test('Portable JS package: install outside the repository, configure, query and 
   assert.doesNotMatch(disabled.stdout, /^titles$/m);
   assert.equal(disabled.stderr, 'error: unknown command: titles\n');
 });
-test('New reader walkthrough runs the real CLI without leaving a file in the working directory', async (t) => {
+test('Documented example runs the real CLI without leaving a file in the working directory', async (t) => {
   const cwd = await mkdtemp(join(tmpdir(), 'svg-demo-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   const result = run(cwd, 'scripts/Walkthrough.ts');
@@ -51,19 +51,19 @@ test('New reader walkthrough runs the real CLI without leaving a file in the wor
   assert.match(result.stdout, /g#n1 \(box\) \*/);
   assert.match(result.stdout, /box#n1 label restored: "开始"\nsvg \(800x600\)\n└── g#n1 \(box\)\n/);
   assert.match(result.stdout, /rect: 1  text: 1  \(total 2, containers 1\)\n• n1-label = "开始"/);
-  const guide = await readFile('doc/start-here.md', 'utf8');
-  const blocks = [...guide.matchAll(/```text\n([\s\S]*?)```/g)].map((match) => match[1]!);
+  const report = await readFile('doc/experiments.md', 'utf8');
+  const blocks = [...report.matchAll(/```text\n([\s\S]*?)```/g)].map((match) => match[1]!);
   assert.equal(blocks.length, 4);
   assert.equal(blocks[0]! + blocks[2]!, await readFile('examples/quickstart.commands', 'utf8'));
   for (const output of [blocks[1]!, blocks[3]!]) assert.ok(result.stdout.includes(output), output);
   assert.deepEqual(await readdir(cwd), []);
 });
 
-test('Discussion compares two installations and a plain SVG without touching the caller directory', async (t) => {
-  const cwd = await mkdtemp(join(tmpdir(), 'svg-talk-'));
+test('Comparison script checks two installations and a plain SVG without touching the caller directory', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'svg-comparison-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await writeFile(join(cwd, 'node.svg'), 'existing file');
-  const result = run(cwd, 'scripts/Discussion.ts');
+  const result = run(cwd, 'scripts/Compare.ts');
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, '');
   assert.match(result.stdout, /protected box geometry/);

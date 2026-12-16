@@ -1,6 +1,6 @@
 {
   "name": "advanced-software-development-svg-editor",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "description": "高级软件开发技术 · 插件式 SVG 命令行编辑器与 VS Code 大纲扩展",
@@ -26,7 +26,8 @@
     "replay": "tsx scripts/Replay.ts",
     "proof": "tsx scripts/Proof.ts",
     "demo": "tsx scripts/Walkthrough.ts",
-    "discuss": "tsx scripts/Discussion.ts"
+    "compare": "tsx scripts/Compare.ts",
+    "discuss": "tsx scripts/Compare.ts"
   },
   "dependencies": {
     "fast-xml-parser": "5.12.1"

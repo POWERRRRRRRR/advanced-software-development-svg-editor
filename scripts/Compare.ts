@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const project = (file: string) => fileURLToPath(new URL('../' + file, import.meta.url));
-const cwd = mkdtempSync(join(tmpdir(), 'svg-discussion-'));
+const cwd = mkdtempSync(join(tmpdir(), 'svg-comparison-'));
 const read = (file: string) => readFileSync(join(cwd, file), 'utf8');
 
 function run(options: string[], commands: string[], expectedError = '') {
@@ -40,7 +40,7 @@ try {
     'save updated.svg',
   ];
   const expected = 'error: protected box geometry: edit box#n1 as a whole\n';
-  console.log('1. 单独移动标题失败后，一次撤销会撤销哪一步？\n' + commands.join('\n'));
+  console.log('1. 错误处理与撤销记录\n' + commands.join('\n'));
   const compare = (args: string[]) => {
     const stdout = run(args, commands, expected);
     return { stdout, original: read('node.svg'), updated: read('updated.svg') };
@@ -66,7 +66,7 @@ try {
   const b = compare(['--config', project('plugins.config.json')]);
   assert.deepEqual(a, b);
   console.log(
-    '2. 换成配置文件加载插件，结果会变吗？\n两次运行的标准输出、错误输出、退出码和两份 SVG 均一致。\n',
+    '2. 代码装配与配置装配的对比\n两次运行的标准输出、错误输出、退出码和两份 SVG 均一致。\n',
   );
   const reopen = ['read updated.svg', 'tree', 'save copy.svg'];
   const active = run(['--code'], reopen);
@@ -77,7 +77,7 @@ try {
   assert.doesNotMatch(bare, /\(box\)/);
   assert.equal(read('copy.svg'), b.updated.replace(' data-kind="box"', ''));
   console.log(
-    '3. 不加载插件，用同一份文件另存会怎样？\n' +
+    '3. 停用插件后的 SVG 读写\n' +
       bare +
       '矩形和文字仍在。与原文件相比，副本只少了 data-kind="box"。',
   );

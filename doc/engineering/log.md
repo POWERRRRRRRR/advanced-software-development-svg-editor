@@ -118,6 +118,6 @@ v0.2.1 候选 61e4a63 的独立干净 clone 已在 Node 22.23.4/24.22.1 通过 7
 
 [按过程节点查阅变更、检查及限制](phase2.md)。
 
-## 新成员导读
+## 示例复核
 
-[从一个流程节点了解插件机制](../start-here.md)。tests/external.test.ts 将导读中的操作与 examples/quickstart.commands 比对，并用真实 CLI 输出逐段验证导读中的树形结构和统计结果。
+[示例的输入与输出](../experiments.md)由 `tests/external.test.ts` 检查。测试把命令与 `examples/quickstart.commands` 比对，再核对 CLI 生成的树形结构和统计结果。

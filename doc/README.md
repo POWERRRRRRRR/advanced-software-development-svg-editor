@@ -1,14 +1,14 @@
 # 高级软件开发技术 · SVG 编辑器第二阶段报告
 
-[项目导读](start-here.md) · [GitHub 仓库](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor) · [Phase 1 报告](phase1.md) · [Phase 1 任务书](../phase_cli_1.md) · [Phase 2 交付版](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2/doc)
+[实验记录](experiments.md) · [GitHub 仓库](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor) · [Phase 1 报告](phase1.md) · [Phase 1 任务书](../phase_cli_1.md) · [Phase 2 交付版](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2/doc)
 
 第一阶段，我们用 TypeScript 写了一个 SVG 命令行编辑器（CLI）。第二阶段，我们先为 VS Code 开发了一个 SVG 扩展，再给原来的命令行编辑器增加了插件接口。我们用五个独立插件检验这些接口能否满足作业要求。
 
-验收时有两个问题要分开检查。第一，新增插件时，开发者改了哪些已有文件？这可以从 Git 提交中核对。第二，同一个插件用不同方式加载，运行结果是否一致？我们分别运行两次编辑器，比较命令输出和保存的 SVG 文件。
+我们检查了五对插件接入提交，核对新增插件时改动过的已有文件。随后，我们通过代码和配置文件分别装入同一组插件，比较两次运行的命令输出和 SVG 文件。
 
-仓库中的 `final` 和 `p2` 标签分别对应两个阶段的交付版。本文介绍 `v0.3.1`。交付后增加的功能会单独注明。
+仓库中的 `final` 和 `p2` 标签分别对应两个阶段的交付版。本文介绍 `v0.3.2`。交付后增加的功能会单独注明。
 
-[现场问答与对照实验](discussion.md)整理了改名时的调用顺序、插件失败的处理、重构前后的数据和适用范围。在 `v0.3.1` 中，我们增加了单独移动标题的保护、注册失败检查和草稿隔离。使用 `npm run discuss` 可以运行演示。
+相对 `p2`，本版增加了标题位置保护、注册失败检查和草稿隔离。[实验记录](experiments.md)列出了命令输入、实际输出、调用顺序和性能数据。
 
 ## 运行与验收
 
@@ -139,7 +139,7 @@ node dist/bootstrap/Main.js --baseline
 
 ## 设计决策
 
-### ADR-P2-01　一次 set 修改多个部件时，怎样保证一次就能撤销？
+### ADR-P2-01　属性修改的事务边界与撤销粒度
 
 我们让每条 `set` 命令只产生一条编辑记录。即使属性处理器改了两个部件，用户也只需执行一次 `undo` 就能同时恢复它们。`redo` 同样会重做整次修改。
 
@@ -149,11 +149,11 @@ node dist/bootstrap/Main.js --baseline
 
 处理器中途报错时，编辑器会丢弃草稿，保留原文档、文件路径、保存点、版本号和撤销及重做记录。[查看多部件修改、冲突和回滚测试](../tests/box.test.ts)
 
-**为什么校验完还要复制一次？** 在 `p2` 中，编辑器会直接把草稿作为当前文档。假如插件保留了刚才修改的图形，稍后把蓝色改成红色，这次变化既没有对应的命令，也不会更新版本号，甚至可能改掉撤销时要恢复的内容。
+**插件引用与快照隔离。** 在 `p2` 中，编辑器会直接把草稿作为当前文档。假如插件保留了刚才修改的图形，稍后把蓝色改成红色，这次变化既没有对应的命令，也不会更新版本号，甚至可能改掉撤销时要恢复的内容。
 
 在后续版本中，`create` 会把提供器创建的图形加入草稿，`set` 在命中属性处理器时会把草稿中的图形交给插件。这两种情况下，编辑器在检查草稿后多复制一次整棵树。当前文档和历史记录共用新的快照，插件手里只剩草稿。普通移动或未命中处理器的属性修改仍然只复制一次。插件提供的图形也必须正确实现深复制。这个设计不能隔离插件自身的文件操作。[验证快照和返回值](../tests/contracts.test.ts)
 
-### ADR-P2-02　没有安装 box 插件时，怎样打开文件？
+### ADR-P2-02　缺少 box 插件时的兼容读取
 
 我们把 `box` 保存成普通的 SVG 分组，例如 `<g id="n1" data-kind="box">`。分组里仍然是标准的矩形和文字元素。
 
@@ -168,7 +168,7 @@ node dist/bootstrap/Main.js --baseline
 
 如果文件把 `data-kind="box"` 写在 `rect` 上，已启用的插件要求 `g`，编辑器会报告 `invalid element: box`。当插件缺席时，编辑器仍按原始标签读取。这样可以区分两种情况，即编辑器不认识扩展类型，或编辑器认识这种类型，但文件不符合约定。
 
-### ADR-P2-03　哪些行需要星号？
+### ADR-P2-03　未保存标记与祖先节点
 
 新建画布后，新增的图形旁边会立即出现星号。成功读入或保存文件后，编辑器会把当时的文档留作比较，之后只标出与这份文档有差异的内容。**如果保存失败，未保存的修改仍然带星号。**
 
@@ -178,7 +178,7 @@ node dist/bootstrap/Main.js --baseline
 
 同一行有多个标记时，编辑器按插件注册顺序显示它们，两个标记之间留一个空格。默认顺序是 `(box) *`。两个插件分别生成各自的标记。[查看星号测试](../tests/modified-star.test.ts) · [查看类型标记测试](../tests/box-tag.test.ts)
 
-### ADR-P2-04　一个插件出错后，其他插件还能用吗？
+### ADR-P2-04　插件注册失败与批次回滚
 
 我们先校验整份配置，再逐个加载插件。配置必须是合法的 JSON，其中 `plugins` 必须是数组。每项的 `module` 必须是非空字符串。如果写了 `enabled` 和 `options`，它们必须分别是布尔值和对象。配置有误时，编辑器会输出 `error: invalid plugin config`，并只加载内置功能。
 

@@ -1,11 +1,17 @@
 # 版本变更
 
+## 0.3.2 — 2026-12-16
+
+- 补充[实验记录](doc/experiments.md)，列出运行条件、复现命令、输出、调用顺序和快照隔离的性能数据。
+- 使用 `npm run compare` 核对错误处理、插件装配和 SVG 兼容性。旧命令 `npm run discuss` 仍可用。
+- 编辑器的文档格式、插件接口和撤销行为均未改变。
+
 ## 0.3.1 — 2026-12-16
 
 - 增加 `npm run demo` 和 `npm run discuss`。前者演示创建、编辑、撤销和独立命令插件，后者对比两种装配方式与停用插件后的另存结果。
 - 禁止单独移动或缩放流程图节点的必要部件，保留整体移动和缩放。
 - 插件自行捕获注册错误后，宿主仍会拒绝整批注册。编辑器也会检查扩展返回值，并隔离插件保留的草稿引用。
-- 增补[问答提纲](doc/discussion.md)、[独立插件示例](examples/titles/)和[性能实验](doc/engineering/move-benchmark.csv)。原课程标签 `final` 与 `p2` 保持不变。
+- 增补[独立插件示例](examples/titles/)和[性能实验](doc/engineering/move-benchmark.csv)。原课程标签 `final` 与 `p2` 保持不变。
 
 ## 0.3.0 — 2026-12-16
 
