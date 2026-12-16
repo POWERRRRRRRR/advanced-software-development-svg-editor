@@ -4,7 +4,7 @@
 
 项目：高级软件开发技术 Lab1 Phase 1，版本 0.1.0。
 
-仓库：<https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor>（现已公开；首次发布时为私有）。课程交付定位为注解标签 `final`，发布 SHA 和实际验证摘要写入标签消息。执行 `git show final` 和 `git rev-parse final^{commit}` 可核对。
+仓库：<https://github.com/POWERRRRRRRR/svg-plugin-editor>（现已公开；首次发布时为私有）。课程交付定位为注解标签 `final`，发布 SHA 和实际验证摘要写入标签消息。执行 `git show final` 和 `git rev-parse final^{commit}` 可核对。
 
 验证候选：`1941abbbafe55964d2a9568bec9f6876fedf849a`；生产代码和测试的最终 tree 必须与该候选一致。该次发布时托管 CI 账户环境限制仍存在，按 ADR-005 披露并采用干净检出的本地 Node 22/24 通过证据。
 
@@ -59,7 +59,7 @@ v0.2.0 发布当时托管限制经再次核实：Actions 运行 40533683607 的 
 
 本次版本候选：`d6209fa14d3825a4090edc12c0e5ef6a1b2df70e`。全新本地 clone，npm ci 后 Node 22.23.4/24.22.1 均通过 check（71/71）、普通/预览编译入口冒烟；四份编译入口日志的启动版本均为 0.2.0。证据在 [evidence/v0.2.0/clean-checkout.json](evidence/v0.2.0/clean-checkout.json) 与同目录完整日志；托管任务无 steps 和账户拒绝的原始响应也归档。之前的课程、预览和 clear 证据保留。
 
-合并与标签前核对最终源码、测试、脚本、配置/锁文件与候选完全相同，仅新增验收文档/证据；不重复声称未实际运行的测试。冻结版本查看 [v0.2.0](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/tree/v0.2.0)，合并记录查看 [PR #14](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/pull/14)。注解标签记载实际 main 提交，不在本文件中嵌入自身哈希。
+合并与标签前核对最终源码、测试、脚本、配置/锁文件与候选完全相同，仅新增验收文档/证据；不重复声称未实际运行的测试。冻结版本查看 [v0.2.0](https://github.com/POWERRRRRRRR/svg-plugin-editor/tree/v0.2.0)，合并记录查看 [PR #14](https://github.com/POWERRRRRRRR/svg-plugin-editor/pull/14)。注解标签记载实际 main 提交，不在本文件中嵌入自身哈希。
 
 ## v0.2.1：公开仓库说明与交付文件整理（2026-10-28）
 
@@ -67,6 +67,6 @@ v0.2.0 发布当时托管限制经再次核实：Actions 运行 40533683607 的 
 
 版本同步为 0.2.1。课程 final 和 v0.2.0 保持原提交，新增 v0.2.1 用于冻结本次维护。验证结果在实际完成后归档，不以公开可见性推断 CI 已恢复。
 
-公开后恢复验证：实际 workflow_dispatch 运行 [40622461090](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/actions/runs/40622461090) 对此前 main 提交 db0b43f 执行 Ubuntu 托管 Node 22/24，两任务的 npm ci / npm run check 步骤均成功，原始 [运行响应](evidence/v0.2.1/public-ci-baseline.json) 已归档。RISK-001 对当前公开仓库不再阻塞；没有检查或修改账号账单，不能据此认定私有仓库额度已恢复。此结果不冒充 v0.2.1 新提交的托管结果，最终发布提交的自动 CI 将单独核对。
+公开后恢复验证：实际 workflow_dispatch 运行 [40622461090](https://github.com/POWERRRRRRRR/svg-plugin-editor/actions/runs/40622461090) 对此前 main 提交 db0b43f 执行 Ubuntu 托管 Node 22/24，两任务的 npm ci / npm run check 步骤均成功，原始 [运行响应](evidence/v0.2.1/public-ci-baseline.json) 已归档。RISK-001 对当前公开仓库不再阻塞；没有检查或修改账号账单，不能据此认定私有仓库额度已恢复。此结果不冒充 v0.2.1 新提交的托管结果，最终发布提交的自动 CI 将单独核对。
 
-v0.2.1 本地候选 `61e4a63838e11c94b55a51981b017b83f8220453` 经独立干净 clone / npm ci，在 Node 22.23.4/24.22.1 均通过 check（71/71）和普通/预览编译入口，版本输出均为 0.2.1；[汇总](evidence/v0.2.1/clean-checkout.json) 与完整日志同目录归档。最后归档提交仅修改文档/证据，代码/测试/脚本/配置与候选相同。按用户要求在本地保留分步提交，维护分支合入 main 后打注解标签 v0.2.1，再统一推送主分支与标签；实际冻结 SHA 和推送后的 CI 运行链接记录在 [版本发布页](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/releases/tag/v0.2.1)。
+v0.2.1 本地候选 `61e4a63838e11c94b55a51981b017b83f8220453` 经独立干净 clone / npm ci，在 Node 22.23.4/24.22.1 均通过 check（71/71）和普通/预览编译入口，版本输出均为 0.2.1；[汇总](evidence/v0.2.1/clean-checkout.json) 与完整日志同目录归档。最后归档提交仅修改文档/证据，代码/测试/脚本/配置与候选相同。按用户要求在本地保留分步提交，维护分支合入 main 后打注解标签 v0.2.1，再统一推送主分支与标签；实际冻结 SHA 和推送后的 CI 运行链接记录在 [版本发布页](https://github.com/POWERRRRRRRR/svg-plugin-editor/releases/tag/v0.2.1)。

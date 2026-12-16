@@ -1,4 +1,4 @@
-# SVG 编辑器 · 从使用插件到设计插件
+# SVG Plugin Editor · 插件式 SVG 编辑器
 
 **[第一次看项目，先读这篇导读](doc/start-here.md)**　·　[课程验收报告](doc/README.md)　·　[VS Code 效果截图](doc/vscode.md)　·　[运行证据](doc/engineering/phase2.md)
 
@@ -36,7 +36,7 @@ stats
 
 按 Ctrl-C 退出。只用终端可以运行 `npm run cli`。若要运行回放和全部检查，执行 `npm run check`。
 
-> **版本说明**　当前开发分支是 `feat/phase2-svg`。[p2](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/tree/p2) 保存课程交付版，[final](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/tree/final) 保存 Phase 1。导读、一键演示、独立示例包和额外的部件保护在 p2 之后加入。
+> **版本说明**　当前开发分支是 `feat/phase2-svg`。[p2](https://github.com/POWERRRRRRRR/svg-plugin-editor/tree/p2) 保存课程交付版，[final](https://github.com/POWERRRRRRRR/svg-plugin-editor/tree/final) 保存 Phase 1。导读、一键演示、独立示例包和额外的部件保护在 p2 之后加入。
 
 ## 命令与约定
 

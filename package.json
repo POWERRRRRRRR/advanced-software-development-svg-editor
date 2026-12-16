@@ -1,9 +1,9 @@
 {
-  "name": "advanced-software-development-lab1-svg-editor",
+  "name": "svg-plugin-editor",
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "高级软件开发技术 Lab1 — SVG CLI editor",
+  "description": "高级软件开发技术 · 插件式 SVG 命令行编辑器与 VS Code 大纲扩展",
   "engines": {
     "node": ">=22.13.0"
   },
