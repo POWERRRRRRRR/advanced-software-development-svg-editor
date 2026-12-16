@@ -1,6 +1,6 @@
 # 高级软件开发技术 · Lab1 个人作业
 
-Git 仓库地址：**<https://github.com/POWERRRRRRRR/svg-plugin-editor>**（公开，无需邀请即可访问）。课程基线为 `0.1.0` / **`final`**；当前维护版本为 **`v0.2.1`**。
+Git 仓库地址：**<https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor>**（公开，无需邀请即可访问）。课程基线为 `0.1.0` / **`final`**；当前维护版本为 **`v0.2.1`**。
 
 本项目为 TypeScript 面向对象 SVG CLI 编辑器。原始附件 `phase_cli_1.md` 保留不变；实现全部 19 条命令与六种图形，并按用户确认增加常见 SVG 变换与文字样式兼容。GUI、box 和动态插件加载属于后续阶段。
 
@@ -137,7 +137,7 @@ SvgDocument --> Shapes
 - **性能实验**：100/1000/10000 图形下每组 7 次复制、20 次编辑与完整撤销/重做断言。10000 图形平均编辑约 15.18 ms，20 次历史堆增量约 108.39 MiB；属于本机观察，不是服务 SLA。
 - **依赖审计**：本次 npm audit 报告已知漏洞为 0，保留 JSON 证据；不将单次审计视为永久保证。
 
-**课程基线发布当时的托管 CI 限制**：账户付款/额度阻止任务启动，初次交付采用真实本地交叉版本验证。2026-10-28 仓库公开后，[运行 40622461090](https://github.com/POWERRRRRRRR/svg-plugin-editor/actions/runs/40622461090) 已实际对 db0b43f 通过 Ubuntu/Node 22、24 检查；历史失败证据保留，每个新版本的具体结果见发布记录。
+**课程基线发布当时的托管 CI 限制**：账户付款/额度阻止任务启动，初次交付采用真实本地交叉版本验证。2026-10-28 仓库公开后，[运行 40622461090](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/actions/runs/40622461090) 已实际对 db0b43f 通过 Ubuntu/Node 22、24 检查；历史失败证据保留，每个新版本的具体结果见发布记录。
 
 ### 兼容范围和已知限制
 

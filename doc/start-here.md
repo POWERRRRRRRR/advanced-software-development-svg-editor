@@ -1,4 +1,4 @@
-# 第一次使用 SVG Plugin Editor
+# 高级软件开发技术 · SVG 编辑器入门
 
 **先记住一句话。我们给 VS Code 写了一个 SVG 导航插件，又让自己写的 SVG 编辑器也能装插件。**
 
@@ -17,8 +17,8 @@ SVG 是用文本描述的矢量图。比如流程图里的一个“开始”节�
 已经打开开发分支的同学直接在仓库根目录运行 `npm ci` 和 `npm run demo`。第一次下载请用下面的命令，需安装 Git 和 Node.js 22.13 以上版本，推荐 24。
 
 ```sh
-git clone --branch feat/phase2-svg https://github.com/POWERRRRRRRR/svg-plugin-editor.git
-cd svg-plugin-editor
+git clone --branch feat/phase2-svg https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor.git
+cd advanced-software-development-svg-editor
 npm ci
 npm run demo
 ```
@@ -114,6 +114,6 @@ flowchart TD
 | 两种装配有差别吗？         | 完成构建后运行 `npm run replay` | base、flow、box、commands 四行 OK                          |
 | 接入插件时偷偷改了内核吗？ | 完整克隆后运行 `npm run proof`  | 五对提交分别通过路径和插件内容检查                         |
 
-**版本边界。** [final](https://github.com/POWERRRRRRRR/svg-plugin-editor/tree/final) 是最初作业，[p2](https://github.com/POWERRRRRRRR/svg-plugin-editor/tree/p2) 是课程交付快照。当前分支另外加入了演示包、局部几何保护和更严格的注册回滚。两个历史标签都保留原样。命令行编辑器只支持课程定义的 SVG 子集，任意网页 SVG 可能含有不支持的路径或样式。
+**版本边界。** [final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是最初作业，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是课程交付快照。当前分支另外加入了演示包、局部几何保护和更严格的注册回滚。两个历史标签都保留原样。命令行编辑器只支持课程定义的 SVG 子集，任意网页 SVG 可能含有不支持的路径或样式。
 
 [继续看验收报告与设计决策](README.md) · [查看代码规模如何变化](../docs/metrics/README.md) · [返回项目首页](../README.md)

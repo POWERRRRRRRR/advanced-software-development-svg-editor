@@ -15,7 +15,7 @@
 - EXP-001：npm 安装发现 TypeScript 7.0.2 与 typescript-eslint 8.72.0 的 peer 范围（<6.1）不兼容。未使用强制安装，改选兼容的 TypeScript 6.0.x，并以锁文件固化。
 - GitHub 连接器可识别账号，但对新私有仓库创建 Issue 返回 404。转用本机已授权的 gh CLI 维护该仓库，不更改隐私或权限。
 
-基线本地验证：类型检查、ESLint、Prettier、架构测试和构建已通过（仅验证当前工程骨架，不代表功能完成）。Issue：[#1](https://github.com/POWERRRRRRRR/svg-plugin-editor/issues/1)。
+基线本地验证：类型检查、ESLint、Prettier、架构测试和构建已通过（仅验证当前工程骨架，不代表功能完成）。Issue：[#1](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/issues/1)。
 
 ## 阶段 1：领域模型（2026-10-23）
 
