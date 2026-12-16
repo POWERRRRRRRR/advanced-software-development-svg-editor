@@ -19,3 +19,7 @@ Windows 修复后 71/71。A.1–3 的调用关系、基线观察、文件对照�
 ## P2-02b · §2.2 dir
 
 目录访问独立于 SVG，NodeDirectory 只读直接目录项并跳过特殊文件。tests/dir.test.ts 分离替身与真实目录测试。示例的 FILE 后只有一个空格，按正文明确约束，两种标记都使用两个。
+
+## P2-03 · §3–4 复合图形
+
+BoxProvider 参与创建及 SVG 读回，Box 维护子部件，BoxAttributes 使用会话的草稿事务。tests/box.test.ts 独立加载该包，另用未装插件的会话核对降级。冲突、先写后抛与多部件事务都使用可控替身。
