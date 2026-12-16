@@ -27,3 +27,7 @@ BoxProvider 参与创建及 SVG 读回，Box 维护子部件，BoxAttributes 使
 ## P2-04a · §5 类型标签
 
 仅检查公开 kind，不依赖复合图形包。tests/box-tag.test.ts 用替身和未加载 box 的会话检查标签。
+
+## P2-04b · §5 保存点
+
+ModifiedStar 按逆先序从子节点向父节点传播变化，比较保存快照而非编辑次数。tests/modified-star.test.ts 检查重置、失败保存、子树、读回和移动。
