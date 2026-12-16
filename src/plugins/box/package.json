@@ -1,0 +1,14 @@
+{
+  "name": "@svgframe/box",
+  "type": "module",
+  "main": "../../../dist/plugins/box/index.js",
+  "source": "./index.ts",
+  "contributes": {
+    "shapes": [
+      "box"
+    ],
+    "attributes": [
+      "box-attributes"
+    ]
+  }
+}
