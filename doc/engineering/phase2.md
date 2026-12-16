@@ -11,3 +11,7 @@ Windows 修复后 71/71。A.1–3 的调用关系、基线观察、文件对照�
 ## P2-01 · 框架与基线
 
 §1、§3、§6。把工厂中的定义移到 Builtins，保留工厂为唯一查询入口。命令、属性、树与形状通过 Extensions 和 ShapeProvider 注入。旧测试仅调整组装，未知 box 的测试显式使用 --builtin。Windows 上从 git archive final 解包，用其锁文件 npm ci 与独立构建。19 条 §6 命令和 14 条 §6.1 A 的 stdout、stderr、退出码和 SVG 与 --baseline 完全一致。前者含两条预期错误，退出 1。原始基准保存在 doc/transcript，tests/transcript.test.ts 自动复验。tests/loader.test.ts 覆盖清单、顺序、原子回滚与故障隔离。
+
+## P2-02a · §2.1 stats
+
+独立包借助 elements 的先序结果统计，不检查具体容器名称。tests/stats.test.ts 检查首次出现顺序、空画布、帮助、参数和 undo/redo。tests/Host.ts 只为测试构造隔离会话。
