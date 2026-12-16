@@ -1,0 +1,53 @@
+文件,分区,职责,物理行数,CC
+src/adapters/cli/CliController.ts,内核,输入输出适配 / cli / CliController,22,5
+src/adapters/cli/Repl.ts,内核,输入输出适配 / cli / Repl,38,10
+src/adapters/cli/Tokenizer.ts,内核,输入输出适配 / cli / Tokenizer,41,17
+src/adapters/cli/TreePresenter.ts,内核,输入输出适配 / cli / 树行渲染与标签组合,40,12
+src/adapters/files/FileAccess.ts,内核,输入输出适配 / files / FileAccess,7,0
+src/adapters/files/FileDocumentRepository.ts,内核,输入输出适配 / files / FileDocumentRepository,45,10
+src/adapters/files/NodeFileAccess.ts,内核,输入输出适配 / files / NodeFileAccess,35,12
+src/adapters/svg/SvgCodec.ts,内核,输入输出适配 / svg / SvgCodec,170,37
+src/adapters/svg/SvgStyles.ts,内核,输入输出适配 / svg / SvgStyles,39,15
+src/adapters/svg/UniformTransform.ts,内核,输入输出适配 / svg / UniformTransform,79,27
+src/adapters/svg/XmlElement.ts,内核,输入输出适配 / svg / XmlElement,41,19
+src/adapters/svg/XmlInputValidator.ts,内核,输入输出适配 / svg / XmlInputValidator,35,19
+src/application/Argument.ts,内核,用例和扩展契约 / Argument,5,0
+src/application/Command.ts,内核,用例和扩展契约 / Command,14,6
+src/application/CommandFactory.ts,内核,用例和扩展契约 / 分派命令,77,24
+src/application/DocumentPresenter.ts,内核,用例和扩展契约 / DocumentPresenter,6,0
+src/application/DocumentRepository.ts,内核,用例和扩展契约 / DocumentRepository,10,0
+src/application/EditCommand.ts,内核,用例和扩展契约 / EditCommand,30,7
+src/application/EditorSession.ts,内核,用例和扩展契约 / 文档事务和保存点,85,15
+src/application/History.ts,内核,用例和扩展契约 / History,39,8
+src/application/commands/AddToCommand.ts,内核,用例和扩展契约 / AddToCommand,15,2
+src/application/commands/BackCommand.ts,内核,用例和扩展契约 / BackCommand,15,2
+src/application/commands/CanvasCommand.ts,内核,用例和扩展契约 / CanvasCommand,22,4
+src/application/commands/CreateCommand.ts,内核,用例和扩展契约 / CreateCommand,25,6
+src/application/commands/DeleteCommand.ts,内核,用例和扩展契约 / DeleteCommand,14,2
+src/application/commands/FrontCommand.ts,内核,用例和扩展契约 / FrontCommand,15,2
+src/application/commands/GroupCommand.ts,内核,用例和扩展契约 / GroupCommand,15,2
+src/application/commands/HelpCommand.ts,内核,用例和扩展契约 / HelpCommand,15,2
+src/application/commands/InitCommand.ts,内核,用例和扩展契约 / InitCommand,17,4
+src/application/commands/MoveCommand.ts,内核,用例和扩展契约 / MoveCommand,19,2
+src/application/commands/ReadCommand.ts,内核,用例和扩展契约 / ReadCommand,13,2
+src/application/commands/RedoCommand.ts,内核,用例和扩展契约 / RedoCommand,13,2
+src/application/commands/SaveCommand.ts,内核,用例和扩展契约 / SaveCommand,13,2
+src/application/commands/ScaleCommand.ts,内核,用例和扩展契约 / ScaleCommand,18,2
+src/application/commands/SetCommand.ts,内核,用例和扩展契约 / SetCommand,16,2
+src/application/commands/ShowCommand.ts,内核,用例和扩展契约 / ShowCommand,13,2
+src/application/commands/TreeCommand.ts,内核,用例和扩展契约 / TreeCommand,13,2
+src/application/commands/UndoCommand.ts,内核,用例和扩展契约 / UndoCommand,13,2
+src/application/commands/UngroupCommand.ts,内核,用例和扩展契约 / UngroupCommand,15,2
+src/bootstrap/Main.ts,装配处,内置能力与启动组装 / 连接启动参数、会话与 REPL,28,3
+src/bootstrap/Version.ts,装配处,内置能力与启动组装 / Version,3,0
+src/domain/Circle.ts,内核,图形与文档约束 / Circle,28,4
+src/domain/Ellipse.ts,内核,图形与文档约束 / Ellipse,30,4
+src/domain/GeometryShape.ts,内核,图形与文档约束 / GeometryShape,67,16
+src/domain/Group.ts,内核,图形与文档约束 / Group,59,20
+src/domain/Line.ts,内核,图形与文档约束 / Line,30,4
+src/domain/Numbers.ts,内核,图形与文档约束 / Numbers,25,9
+src/domain/Rect.ts,内核,图形与文档约束 / Rect,30,4
+src/domain/Shape.ts,内核,图形与文档约束 / Shape,86,24
+src/domain/ShapeFactory.ts,内核,图形与文档约束 / 按注册名创建及读回,123,26
+src/domain/SvgDocument.ts,内核,图形与文档约束 / SvgDocument,156,53
+src/domain/Text.ts,内核,图形与文档约束 / Text,37,7
