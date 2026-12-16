@@ -25,7 +25,8 @@
     "metrics": "tsx scripts/Metrics.ts",
     "replay": "tsx scripts/Replay.ts",
     "proof": "tsx scripts/Proof.ts",
-    "demo": "tsx scripts/Walkthrough.ts"
+    "demo": "tsx scripts/Walkthrough.ts",
+    "discuss": "tsx scripts/Discussion.ts"
   },
   "dependencies": {
     "fast-xml-parser": "5.12.1"

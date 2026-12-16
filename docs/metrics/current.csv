@@ -2,7 +2,7 @@
 src/adapters/cli/CliController.ts,内核,输入输出适配 / cli / 将输入转为命令并归一化错误,25,6
 src/adapters/cli/Repl.ts,内核,输入输出适配 / cli / 终端交互和脚本读写,40,13
 src/adapters/cli/Tokenizer.ts,内核,输入输出适配 / cli / 分词及引号转义,41,17
-src/adapters/cli/TreePresenter.ts,内核,输入输出适配 / cli / 树行渲染与标签组合,52,19
+src/adapters/cli/TreePresenter.ts,内核,输入输出适配 / cli / 树行渲染与标签组合,53,21
 src/adapters/files/FileAccess.ts,内核,输入输出适配 / files / 隔离文件读写操作,7,0
 src/adapters/files/FileDocumentRepository.ts,内核,输入输出适配 / files / 文档编解码和原子替换,45,10
 src/adapters/files/NodeFileAccess.ts,内核,输入输出适配 / files / Node 文件接口实现,35,12
@@ -18,8 +18,8 @@ src/application/Command.ts,内核,用例和扩展契约 / 执行接口与参数�
 src/application/CommandFactory.ts,内核,用例和扩展契约 / 分派命令,14,4
 src/application/DocumentPresenter.ts,内核,用例和扩展契约 / 树与详情展示端口,6,0
 src/application/DocumentRepository.ts,内核,用例和扩展契约 / 文档持久化端口,10,0
-src/application/EditCommand.ts,内核,用例和扩展契约 / 修改草稿并持有撤销快照,34,9
-src/application/EditorSession.ts,内核,用例和扩展契约 / 文档事务和保存点,100,16
+src/application/EditCommand.ts,内核,用例和扩展契约 / 修改草稿并持有撤销快照,38,10
+src/application/EditorSession.ts,内核,用例和扩展契约 / 文档事务和保存点,99,16
 src/application/Extensions.ts,内核,用例和扩展契约 / 扩展接口与注册类型,31,0
 src/application/History.ts,内核,用例和扩展契约 / 撤销和重做栈,39,8
 src/application/Public.ts,内核,用例和扩展契约 / 插件公开 API,17,0
@@ -27,7 +27,7 @@ src/application/commands/AddToCommand.ts,内核,用例和扩展契约 / 改变�
 src/application/commands/BackCommand.ts,内核,用例和扩展契约 / 置底,15,2
 src/application/commands/CanvasCommand.ts,内核,用例和扩展契约 / 调整画布,22,4
 src/application/commands/ClearCommand.ts,内核,用例和扩展契约 / 清屏,15,3
-src/application/commands/CreateCommand.ts,内核,用例和扩展契约 / 创建图形,25,6
+src/application/commands/CreateCommand.ts,内核,用例和扩展契约 / 创建图形,26,6
 src/application/commands/DeleteCommand.ts,内核,用例和扩展契约 / 删除子树,14,2
 src/application/commands/FrontCommand.ts,内核,用例和扩展契约 / 置顶,15,2
 src/application/commands/GroupCommand.ts,内核,用例和扩展契约 / 组成分组,15,2
@@ -38,7 +38,7 @@ src/application/commands/ReadCommand.ts,内核,用例和扩展契约 / 导入文
 src/application/commands/RedoCommand.ts,内核,用例和扩展契约 / 重做,13,2
 src/application/commands/SaveCommand.ts,内核,用例和扩展契约 / 保存,13,2
 src/application/commands/ScaleCommand.ts,内核,用例和扩展契约 / 缩放,18,2
-src/application/commands/SetCommand.ts,内核,用例和扩展契约 / 设置属性,30,6
+src/application/commands/SetCommand.ts,内核,用例和扩展契约 / 设置属性,38,9
 src/application/commands/ShowCommand.ts,内核,用例和扩展契约 / 查询详情,13,2
 src/application/commands/TreeCommand.ts,内核,用例和扩展契约 / 展开结构树,13,2
 src/application/commands/UndoCommand.ts,内核,用例和扩展契约 / 撤销,13,2
@@ -60,7 +60,7 @@ src/domain/Line.ts,内核,图形与文档约束 / 线段,30,4
 src/domain/Numbers.ts,内核,图形与文档约束 / 数字解析及有限值验证,25,9
 src/domain/Rect.ts,内核,图形与文档约束 / 矩形,30,4
 src/domain/Shape.ts,内核,图形与文档约束 / 图形标识和共享样式,96,28
-src/domain/ShapeFactory.ts,内核,图形与文档约束 / 按注册名创建及读回,30,12
+src/domain/ShapeFactory.ts,内核,图形与文档约束 / 按注册名创建及读回,33,15
 src/domain/ShapeProvider.ts,内核,图形与文档约束 / 创建和读回契约,8,0
 src/domain/SvgDocument.ts,内核,图形与文档约束 / 画布及全局 ID 和父子约束,158,54
 src/domain/Text.ts,内核,图形与文档约束 / 文本,37,7

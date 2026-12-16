@@ -58,3 +58,17 @@ test('New reader walkthrough runs the real CLI without leaving a file in the wor
   for (const output of [blocks[1]!, blocks[3]!]) assert.ok(result.stdout.includes(output), output);
   assert.deepEqual(await readdir(cwd), []);
 });
+
+test('Discussion compares two installations and a plain SVG without touching the caller directory', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'svg-talk-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  await writeFile(join(cwd, 'node.svg'), 'existing file');
+  const result = run(cwd, 'scripts/Discussion.ts');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.match(result.stdout, /protected box geometry/);
+  assert.match(result.stdout, /两份 SVG 均一致/);
+  assert.match(result.stdout, /只少了 data-kind="box"/);
+  assert.deepEqual(await readdir(cwd), ['node.svg']);
+  assert.equal(await readFile(join(cwd, 'node.svg'), 'utf8'), 'existing file');
+});
