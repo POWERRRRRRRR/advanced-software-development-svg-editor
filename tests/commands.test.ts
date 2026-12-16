@@ -1,6 +1,6 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { CommandFactory } from '../src/application/CommandFactory.js';
 import type { DocumentPresenter } from '../src/application/DocumentPresenter.js';
 import type { DocumentRepository, LoadedDocument } from '../src/application/DocumentRepository.js';
 import { EditorSession } from '../src/application/EditorSession.js';
@@ -30,7 +30,7 @@ class NullPresenter implements DocumentPresenter {
 class Harness {
   readonly repository = new MemoryRepository();
   readonly session = new EditorSession(this.repository, new NullPresenter());
-  readonly commands = new CommandFactory();
+  readonly commands = new Builtins().commands;
   run(name: string, ...values: string[]): Promise<readonly string[]> {
     return this.commands
       .create(

@@ -1,3 +1,7 @@
+import { fileURLToPath } from 'node:url';
+import { Builtins } from './Builtins.js';
+import { PluginLoader } from './PluginLoader.js';
+import { SvgCodec } from '../adapters/svg/SvgCodec.js';
 import { CliController } from '../adapters/cli/CliController.js';
 import { Repl } from '../adapters/cli/Repl.js';
 import { TreePresenter } from '../adapters/cli/TreePresenter.js';
@@ -9,18 +13,35 @@ import { Version } from './Version.js';
 export class Main {
   static async run(): Promise<number> {
     const args = process.argv.slice(2);
-    if (args.length && (args.length !== 1 || args[0] !== '--preview'))
-      throw new Error('usage: npm run cli -- [--preview]');
-    const session = new EditorSession(new FileDocumentRepository(), new TreePresenter());
+
+    const flags = args.filter((a) => a !== '--preview');
+    const mode = flags[0];
+    if (
+      flags.length &&
+      !(flags.length === 1 && ['--builtin', '--baseline', '--code'].includes(mode!)) &&
+      !(mode === '--config' && flags.length === 2)
+    )
+      throw new Error('usage: [--preview] [--code | --config file | --builtin | --baseline]');
+    const builtins = new Builtins(mode === '--baseline');
+    const loader = new PluginLoader(builtins.registry, (line) => process.stderr.write(line + '\n'));
+    const base = fileURLToPath(new URL('../../plugins.config.json', import.meta.url));
+    if (mode === '--code')
+      await (await import('./CodePlugins.js')).CodePlugins.install(loader, base);
+    else if (!mode || mode === '--config') await loader.config(flags[1] ?? base);
+    const codec = new SvgCodec(builtins.factory);
+    const session = new EditorSession(
+      new FileDocumentRepository(codec),
+      new TreePresenter([...builtins.registry.decorators.values()]),
+    );
     const repl = new Repl(
-      new CliController(session),
+      new CliController(session, builtins.commands),
       process.stdin,
       process.stdout,
       process.stderr,
       Boolean(process.stdin.isTTY && process.stdout.isTTY),
-      Version.value,
+      mode === '--baseline' ? '0.1.0' : Version.value,
     );
-    const preview = args.includes('--preview') ? new PreviewServer(session) : undefined;
+    const preview = args.includes('--preview') ? new PreviewServer(session, codec) : undefined;
     try {
       if (preview) {
         const url = await preview.start();

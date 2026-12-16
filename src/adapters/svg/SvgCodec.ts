@@ -3,7 +3,7 @@ import type { LoadedDocument } from '../../application/DocumentRepository.js';
 import { Group } from '../../domain/Group.js';
 import { Numbers } from '../../domain/Numbers.js';
 import { Shape } from '../../domain/Shape.js';
-import { ShapeFactory } from '../../domain/ShapeFactory.js';
+import type { ShapeFactory } from '../../domain/ShapeFactory.js';
 import { SvgDocument } from '../../domain/SvgDocument.js';
 import { SvgStyles } from './SvgStyles.js';
 import { UniformTransform } from './UniformTransform.js';
@@ -30,7 +30,7 @@ export class SvgCodec {
     format: false,
     suppressEmptyNode: true,
   });
-  constructor(private readonly factory = new ShapeFactory()) {}
+  constructor(private readonly factory: ShapeFactory) {}
 
   decode(source: string): LoadedDocument {
     XmlInputValidator.validate(source);

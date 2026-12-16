@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { EditorSession } from '../../application/EditorSession.js';
-import { SvgCodec } from '../svg/SvgCodec.js';
+import type { SvgCodec } from '../svg/SvgCodec.js';
 import { PreviewPage } from './PreviewPage.js';
 
 export class PreviewServer {
@@ -14,7 +14,7 @@ export class PreviewServer {
 
   constructor(
     private readonly session: EditorSession,
-    private readonly codec = new SvgCodec(),
+    private readonly codec: SvgCodec,
   ) {}
 
   async start(): Promise<string> {

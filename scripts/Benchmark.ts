@@ -1,8 +1,8 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { CommandFactory } from '../src/application/CommandFactory.js';
 import { EditorSession } from '../src/application/EditorSession.js';
 import { Group } from '../src/domain/Group.js';
 import { Rect } from '../src/domain/Rect.js';
@@ -28,7 +28,7 @@ export class Benchmark {
       { tree: () => [], show: () => [] },
     );
     await session.read('memory.svg');
-    const commands = new CommandFactory();
+    const commands = new Builtins().commands;
     global.gc?.();
     const memory = process.memoryUsage().heapUsed;
     const edits = 20;

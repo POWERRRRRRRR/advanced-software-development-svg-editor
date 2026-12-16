@@ -122,6 +122,7 @@ export class SvgDocument {
   }
   ungroup(id: string): number {
     const group = this.find(id).asContainer();
+    if (!group.mayUngroup) throw new Error('cannot ungroup ' + group.label);
     const parent = group.parent!;
     if (parent === this.#root) throw new Error(`cannot ungroup top-level container: ${id}`);
     const position = parent.children.indexOf(group);
@@ -140,6 +141,7 @@ export class SvgDocument {
     const visit = (shape: Shape, parent: Group): void => {
       if (visited.has(shape)) throw new Error('document cycle or shared node');
       visited.add(shape);
+      shape.validateParts();
       if (shape.parent !== parent) throw new Error(`invalid parent: ${shape.id}`);
       if (index.has(shape.id)) throw new Error(`id already exists: ${shape.id}`);
       index.set(shape.id, shape);

@@ -21,7 +21,8 @@ class ArchitectureAudit {
       domain: ['domain'],
       application: ['domain', 'application'],
       adapters: ['domain', 'application', 'adapters'],
-      bootstrap: ['domain', 'application', 'adapters', 'bootstrap'],
+      bootstrap: ['domain', 'application', 'adapters', 'bootstrap', 'plugins'],
+      plugins: ['application', 'plugins'],
     };
     for (const path of await this.files('src')) {
       const layer = relative(resolve('src'), path).split(sep)[0]!;
@@ -43,6 +44,15 @@ class ArchitectureAudit {
             const target = relative(resolve('src'), resolve(dirname(path), specifier)).split(
               sep,
             )[0]!;
+            if (layer === 'plugins') {
+              const dest = relative(resolve('src'), resolve(dirname(path), specifier)).split(sep);
+              assert.ok(
+                dest.join('/') === 'application/Public.js' ||
+                  (dest[0] === 'plugins' &&
+                    dest[1] === relative(resolve('src'), path).split(sep)[1]),
+                specifier,
+              );
+            }
             assert.ok(permitted[layer]?.includes(target), `${layer} -> ${target}: ${path}`);
           } else if (layer === 'domain' || layer === 'application') {
             assert.fail(`IO/library dependency in core: ${specifier}`);

@@ -1,3 +1,4 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
@@ -23,9 +24,12 @@ type State = {
   count: number;
 };
 const setup = async (t: TestContext) => {
-  const session = new EditorSession(new FileDocumentRepository(), new TreePresenter());
-  const controller = new CliController(session);
-  const server = new PreviewServer(session);
+  const session = new EditorSession(
+    new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+    new TreePresenter(),
+  );
+  const controller = new CliController(session, new Builtins().commands);
+  const server = new PreviewServer(session, new SvgCodec(new Builtins().factory));
   const url = await server.start();
   t.after(() => server.close());
   const state = async (): Promise<State> => {
@@ -173,9 +177,12 @@ test('preview: unchanged requests reuse encoding; render failure is isolated and
       return super.encode(document);
     }
   }
-  const session = new EditorSession(new FileDocumentRepository(), new TreePresenter());
-  const controller = new CliController(session);
-  const server = new PreviewServer(session, new CountingCodec());
+  const session = new EditorSession(
+    new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+    new TreePresenter(),
+  );
+  const controller = new CliController(session, new Builtins().commands);
+  const server = new PreviewServer(session, new CountingCodec(new Builtins().factory));
   const url = await server.start();
   t.after(() => server.close());
   session.initialize();

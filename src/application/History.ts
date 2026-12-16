@@ -22,7 +22,7 @@ export class History {
     const document = command.undo();
     this.#undo.pop();
     this.#redo.push(command);
-    return { document, output: `undo: ${command.summary}` };
+    return { document, output: command.undoSummary };
   }
   redo(): { document: SvgDocument; output: string } {
     this.allowed();

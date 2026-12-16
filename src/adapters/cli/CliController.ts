@@ -1,11 +1,11 @@
-import { CommandFactory } from '../../application/CommandFactory.js';
+import type { CommandFactory } from '../../application/CommandFactory.js';
 import type { EditorSession } from '../../application/EditorSession.js';
 import { Tokenizer } from './Tokenizer.js';
 
 export class CliController {
   constructor(
     private readonly session: EditorSession,
-    private readonly commands = new CommandFactory(),
+    private readonly commands: CommandFactory,
     private readonly tokenizer = new Tokenizer(),
   ) {}
   async execute(

@@ -1,3 +1,4 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -17,11 +18,14 @@ import { EditorSession } from '../src/application/EditorSession.js';
 const clearSequence = '\u001b[2J\u001b[3J\u001b[H';
 
 test('clear: no document required; preview, saved file, binding, revision and histories stay intact', async (t) => {
-  const session = new EditorSession(new FileDocumentRepository(), new TreePresenter());
-  const controller = new CliController(session);
+  const session = new EditorSession(
+    new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+    new TreePresenter(),
+  );
+  const controller = new CliController(session, new Builtins().commands);
   const directory = await mkdtemp(join(tmpdir(), 'lab1-clear-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  const server = new PreviewServer(session);
+  const server = new PreviewServer(session, new SvgCodec(new Builtins().factory));
   const url = await server.start();
   t.after(() => server.close());
   const execute = async (line: string) => {
@@ -45,7 +49,7 @@ test('clear: no document required; preview, saved file, binding, revision and hi
   assert.match(blocked.lines.join('\n'), /undo not allowed after io command/);
   await execute('move r 10 20');
   await execute('undo');
-  const before = new SvgCodec().encode(session.document);
+  const before = new SvgCodec(new Builtins().factory).encode(session.document);
   const revision = session.revision;
   const previewBefore = await (await fetch(url + 'state')).text();
   for (const line of ['clear', '  clear  ', 'clear']) {
@@ -54,7 +58,7 @@ test('clear: no document required; preview, saved file, binding, revision and hi
   const invalid = await controller.execute('clear extra');
   assert.equal(invalid.failed, true);
   assert.equal(invalid.clearDisplay, undefined);
-  assert.equal(new SvgCodec().encode(session.document), before);
+  assert.equal(new SvgCodec(new Builtins().factory).encode(session.document), before);
   assert.equal(session.path, path);
   assert.equal(session.revision, revision);
   assert.equal(await (await fetch(url + 'state')).text(), previewBefore);
@@ -63,7 +67,7 @@ test('clear: no document required; preview, saved file, binding, revision and hi
   assert.equal(session.document.find('r').attributes.x, '11');
   await execute('clear');
   await execute('undo');
-  assert.equal(new SvgCodec().encode(session.document), before);
+  assert.equal(new SvgCodec(new Builtins().factory).encode(session.document), before);
 });
 
 test('clear: interactive REPL clears only on success, restores prompt and keeps processing', async () => {
@@ -78,8 +82,18 @@ test('clear: interactive REPL clears only on success, restores prompt and keeps 
   errors.on('data', (chunk: Buffer) => {
     stderr += chunk.toString();
   });
-  const session = new EditorSession(new FileDocumentRepository(), new TreePresenter());
-  const repl = new Repl(new CliController(session), input, output, errors, true, 'test');
+  const session = new EditorSession(
+    new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+    new TreePresenter(),
+  );
+  const repl = new Repl(
+    new CliController(session, new Builtins().commands),
+    input,
+    output,
+    errors,
+    true,
+    'test',
+  );
   const running = repl.run();
   input.end('clear extra\nclear\ninit 200 100\ncreate circle c 20 30 10\nclear\nshow c\n');
   assert.equal(await running, 0);

@@ -1,3 +1,4 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -16,7 +17,7 @@ const project = fileURLToPath(new URL('..', import.meta.url));
 const entrypoint = join(project, 'src/bootstrap/Main.ts');
 const loader = import.meta.resolve('tsx');
 const run = (input: string, cwd: string) =>
-  spawnSync(process.execPath, ['--import', loader, entrypoint], {
+  spawnSync(process.execPath, ['--import', loader, entrypoint, '--builtin'], {
     input,
     encoding: 'utf8',
     cwd,
@@ -38,7 +39,11 @@ test('CLI: tokenizer preserves quoted spaces, empty content, escapes, colors and
 
 test('CLI: exact tree branches, inline properties, subtree and show parent', async () => {
   const controller = new CliController(
-    new EditorSession(new FileDocumentRepository(), new TreePresenter()),
+    new EditorSession(
+      new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+      new TreePresenter(),
+    ),
+    new Builtins().commands,
   );
   for (const line of [
     'init 400 300',
@@ -71,7 +76,11 @@ test('CLI: exact tree branches, inline properties, subtree and show parent', asy
 
 test('CLI: errors are single-line, comments/help need no document, failures preserve redo', async () => {
   const controller = new CliController(
-    new EditorSession(new FileDocumentRepository(), new TreePresenter()),
+    new EditorSession(
+      new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+      new TreePresenter(),
+    ),
+    new Builtins().commands,
   );
   assert.equal((await controller.execute('# comment')).failed, false);
   assert.equal((await controller.execute('help')).failed, false);
@@ -111,7 +120,9 @@ test('CLI: replay assignment section 6 verbatim through a real process', async (
   assert.match(result.stdout, /warning: assigned id rect1 to unnamed <rect>/);
   assert.match(result.stdout, /read other\.svg \(7 elements\)/);
   assert.match(result.stdout, /ellipse#e1 cx=1 cy=2 rx=3 ry=4/);
-  const saved = new SvgCodec().decode(await readFile(join(directory, 'demo.svg'), 'utf8')).document;
+  const saved = new SvgCodec(new Builtins().factory).decode(
+    await readFile(join(directory, 'demo.svg'), 'utf8'),
+  ).document;
   assert.equal(saved.count, 5);
   assert.equal(saved.find('c1').attributes.cx, '130');
   assert.equal(saved.find('title').text, 'My Diagram');
@@ -130,7 +141,7 @@ test('CLI: replay assignment flowchart A and verify generated geometry and label
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, '');
   assert.match(result.stdout, /saved to flowchart\.svg \(8 elements\)/);
-  const saved = new SvgCodec().decode(
+  const saved = new SvgCodec(new Builtins().factory).decode(
     await readFile(join(directory, 'flowchart.svg'), 'utf8'),
   ).document;
   assert.equal(saved.count, 8);
@@ -156,7 +167,7 @@ test('CLI: script continues after errors, handles quoted paths and EOF', async (
   ]);
   assert.doesNotMatch(result.stdout, /svg> /);
   assert.match(result.stdout, /text=""/);
-  const saved = new SvgCodec().decode(
+  const saved = new SvgCodec(new Builtins().factory).decode(
     await readFile(join(directory, 'with space.svg'), 'utf8'),
   ).document;
   assert.equal(saved.find('t').text, '');

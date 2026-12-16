@@ -25,6 +25,16 @@ export abstract class Shape {
   }
 
   abstract get tag(): string;
+  get kind(): string {
+    return this.tag;
+  }
+  get isContainer(): boolean {
+    return false;
+  }
+  get creation(): string {
+    return this.label + ' created';
+  }
+  validateParts(): void {}
   get id(): string {
     return this.#id;
   }
@@ -41,7 +51,7 @@ export abstract class Shape {
     return undefined;
   }
   get label(): string {
-    return `${this.tag}#${this.id}`;
+    return `${this.kind}#${this.id}`;
   }
 
   /** Internal ownership operation; only container methods may establish parent links. */
@@ -66,7 +76,7 @@ export abstract class Shape {
   summary(): string {
     const details = this.geometrySummary();
     const styles = [...this.#presentation].map(([key, value]) => `${key}=${value}`).join(' ');
-    return [this.label, details, styles].filter(Boolean).join(' ');
+    return [this.tag + '#' + this.id, details, styles].filter(Boolean).join(' ');
   }
 
   protected presentation(): Record<string, string> {

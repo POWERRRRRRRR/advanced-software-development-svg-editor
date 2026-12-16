@@ -6,6 +6,12 @@ export class Group extends Shape {
   constructor(id: string, presentation: Record<string, string> = {}) {
     super(id, presentation);
   }
+  override get isContainer(): boolean {
+    return true;
+  }
+  get mayUngroup(): boolean {
+    return true;
+  }
   override get tag(): string {
     return 'g';
   }

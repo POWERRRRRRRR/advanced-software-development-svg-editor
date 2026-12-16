@@ -14,6 +14,8 @@ export class MoveCommand extends EditCommand {
     const y = Numbers.parse(dy!, 'dy');
     const shape = document.find(id!);
     shape.move(x, y);
+    if (shape.kind !== shape.tag)
+      this.restoreMessage = shape.label + ' moved back by (' + -x + ',' + -y + ')';
     return `${shape.label} moved by (${x},${y})`;
   }
 }

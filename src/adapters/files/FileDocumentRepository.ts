@@ -2,13 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { basename, dirname, join } from 'node:path';
 import type { DocumentRepository, LoadedDocument } from '../../application/DocumentRepository.js';
 import type { SvgDocument } from '../../domain/SvgDocument.js';
-import { SvgCodec } from '../svg/SvgCodec.js';
+import type { SvgCodec } from '../svg/SvgCodec.js';
 import type { FileAccess } from './FileAccess.js';
 import { NodeFileAccess } from './NodeFileAccess.js';
 
 export class FileDocumentRepository implements DocumentRepository {
   constructor(
-    private readonly codec = new SvgCodec(),
+    private readonly codec: SvgCodec,
     private readonly files: FileAccess = new NodeFileAccess(),
   ) {}
   async read(path: string): Promise<LoadedDocument> {

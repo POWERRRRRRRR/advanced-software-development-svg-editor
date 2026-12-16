@@ -1,11 +1,11 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Group } from '../src/domain/Group.js';
 import { Numbers } from '../src/domain/Numbers.js';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
 
-const factory = new ShapeFactory();
+const factory = new Builtins().factory;
 
 for (const [type, args, moved, scaled] of [
   [

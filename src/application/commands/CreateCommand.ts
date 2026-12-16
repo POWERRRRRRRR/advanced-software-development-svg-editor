@@ -20,6 +20,6 @@ export class CreateCommand extends EditCommand {
     }
     const shape = this.factory.fromArguments(type!, id!, parameters);
     document.add(shape, parentId);
-    return `${shape.label} created${parentId === undefined ? '' : ` in g#${parentId}`}`;
+    return `${shape.creation}${parentId === undefined ? '' : ` in g#${parentId}`}`;
   }
 }

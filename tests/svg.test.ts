@@ -1,3 +1,4 @@
+import { Builtins } from '../src/bootstrap/Builtins.js';
 import assert from 'node:assert/strict';
 import {
   chmod,
@@ -18,11 +19,9 @@ import { NodeFileAccess } from '../src/adapters/files/NodeFileAccess.js';
 import { SvgCodec } from '../src/adapters/svg/SvgCodec.js';
 import { UniformTransform } from '../src/adapters/svg/UniformTransform.js';
 import { EditorSession } from '../src/application/EditorSession.js';
-import { CommandFactory } from '../src/application/CommandFactory.js';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
 
-const codec = new SvgCodec();
+const codec = new SvgCodec(new Builtins().factory);
 const svg = (body: string, attributes = ''): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" ${attributes}>${body}</svg>`;
 
@@ -172,14 +171,14 @@ test('files: atomic replacement, mode preservation, failed rename/write and clea
   await chmod(destination, 0o640);
   const originalMode = (await stat(destination)).mode & 0o777;
   const document = new SvgDocument();
-  document.add(new ShapeFactory().fromArguments('rect', 'r', ['1', '2', '3', '4']));
+  document.add(new Builtins().factory.fromArguments('rect', 'r', ['1', '2', '3', '4']));
   for (const files of [new RenameFailure(), new PartialWriteFailure()]) {
     const repository = new FileDocumentRepository(codec, files);
     await assert.rejects(repository.write(destination, document), /cannot write file/);
     assert.equal(await readFile(destination, 'utf8'), 'original');
     assert.deepEqual(await readdir(directory), ['existing.svg']);
   }
-  const repository = new FileDocumentRepository();
+  const repository = new FileDocumentRepository(new SvgCodec(new Builtins().factory));
   await repository.write(destination, document);
   assert.equal((await repository.read(destination)).document.count, 1);
   assert.equal((await stat(destination)).mode & 0o777, originalMode);
@@ -198,11 +197,14 @@ test('files: malformed read and failed save preserve live document, path and red
   t.after(() => rm(directory, { recursive: true, force: true }));
   const bad = join(directory, 'bad.svg');
   await writeFile(bad, svg('<path id="p"/>'));
-  const session = new EditorSession(new FileDocumentRepository(), {
-    tree: () => [],
-    show: () => [],
-  });
-  const factory = new CommandFactory();
+  const session = new EditorSession(
+    new FileDocumentRepository(new SvgCodec(new Builtins().factory)),
+    {
+      tree: () => [],
+      show: () => [],
+    },
+  );
+  const factory = new Builtins().commands;
   const run = async (name: string, ...values: string[]): Promise<readonly string[]> =>
     factory
       .create(
@@ -283,7 +285,7 @@ test('files: saving over a symlink is rejected without replacing the link or tar
     await symlink(directory, link, 'junction');
   }
   await assert.rejects(
-    new FileDocumentRepository().write(link, new SvgDocument()),
+    new FileDocumentRepository(new SvgCodec(new Builtins().factory)).write(link, new SvgDocument()),
     /cannot write file/,
   );
   assert.equal((await lstat(link)).isSymbolicLink(), true);

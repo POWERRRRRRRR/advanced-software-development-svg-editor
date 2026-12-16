@@ -5,6 +5,10 @@ import type { EditorSession } from './EditorSession.js';
 export abstract class EditCommand extends Command {
   #before: SvgDocument | undefined;
   #after: SvgDocument | undefined;
+  protected restoreMessage: string | undefined;
+  get undoSummary(): string {
+    return this.restoreMessage ?? 'undo: ' + this.summary;
+  }
   #summary = '';
 
   override async execute(session: EditorSession): Promise<readonly string[]> {

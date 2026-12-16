@@ -6,6 +6,7 @@ import { History } from './History.js';
 
 export class EditorSession {
   #document: SvgDocument | undefined;
+  #saved: SvgDocument | undefined;
   #path: string | undefined;
   #revision = 0;
   readonly #history = new History();
@@ -26,6 +27,7 @@ export class EditorSession {
   }
   initialize(width = 800, height = 600): readonly string[] {
     const document = new SvgDocument(width, height);
+    this.#saved = document;
     this.#document = document;
     this.#revision++;
     this.#path = undefined;
@@ -44,6 +46,7 @@ export class EditorSession {
     const loaded = await this.repository.read(path);
     loaded.document.validate();
     const document = loaded.document.clone();
+    this.#saved = document;
     this.#document = document;
     this.#revision++;
     this.#path = path;
@@ -54,6 +57,7 @@ export class EditorSession {
     const current = this.current();
     if (!path) throw new Error("no file path. use 'save <file.svg>' first");
     await this.repository.write(path, current.clone());
+    this.#saved = current;
     this.#path = path;
     this.#history.reset();
     return [`saved to ${path} (${current.count} elements)`];
@@ -84,7 +88,7 @@ export class EditorSession {
     return [result.output];
   }
   tree(id?: string): readonly string[] {
-    return this.presenter.tree(this.document, id);
+    return this.presenter.tree(this.document, id, this.#saved?.clone());
   }
   show(id: string): readonly string[] {
     return this.presenter.show(this.document, id);
