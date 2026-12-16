@@ -137,3 +137,45 @@ test('box: malformed or duplicate parts reject read without losing binding or re
   await h.run('redo');
   assert.equal(h.session.document.find('n-label').text, 'new');
 });
+
+test('box geometry: reject detached labels and direct size edits without losing history', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'box-layout-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = join(dir, 'saved.svg').replaceAll('\\', '/');
+  const h = await box();
+  for (const cmd of [
+    'create g p',
+    'addto p n',
+    'move p 10 20',
+    'scale p 2',
+    'save "' + file + '"',
+    'read "' + file + '"',
+    'move n 1 1',
+    'set n label new',
+    'undo',
+  ])
+    assert.doesNotMatch(await h.run(cmd), /^error:/);
+  const before = h.codec.encode(h.session.document);
+  const revision = h.session.revision;
+  for (const cmd of [
+    'move n-label 1000 0',
+    'move n-rect 0 5',
+    'scale n-label 2',
+    'scale n-rect 2',
+    'set n-label x 999',
+    'set n-rect width 1',
+  ]) {
+    assert.equal(await h.run(cmd), 'error: protected box geometry: edit box#n as a whole');
+    assert.equal(h.codec.encode(h.session.document), before);
+    assert.equal(h.session.revision, revision);
+    assert.equal(h.session.path, file);
+  }
+  await h.run('redo');
+  assert.equal(h.session.document.find('n-label').text, 'new');
+  await h.run('undo');
+  await h.run('undo');
+  assert.equal(h.session.document.find('n-label').attributes.x, '300');
+  assert.doesNotMatch(await h.run('set n-rect fill green'), /^error:/);
+  assert.doesNotMatch(await h.run('create circle extra 1 2 3 in n'), /^error:/);
+  assert.doesNotMatch(await h.run('move extra 1 2'), /^error:/);
+});

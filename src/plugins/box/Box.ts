@@ -1,6 +1,9 @@
 import { Group, type Shape } from '../../application/Public.js';
 
 export class Box extends Group {
+  // Capture only after the codec has attached both parts, including imported layouts.
+  #layout: string | undefined;
+
   override get kind(): string {
     return 'box';
   }
@@ -30,8 +33,22 @@ export class Box extends Group {
     return child;
   }
   override validateParts(): void {
-    this.part('rect');
-    this.part('label');
+    const rect = this.part('rect').attributes;
+    const label = this.part('label').attributes;
+    const layout = [rect.x, rect.y, rect.width, rect.height, label.x, label.y].join(',');
+    this.#layout ??= layout;
+    if (layout !== this.#layout)
+      throw new Error('protected box geometry: edit ' + this.label + ' as a whole');
+  }
+  override move(dx: number, dy: number): void {
+    if (this.#layout !== undefined) this.validateParts();
+    super.move(dx, dy);
+    this.#layout = undefined;
+  }
+  override scale(factor: number): void {
+    if (this.#layout !== undefined) this.validateParts();
+    super.scale(factor);
+    this.#layout = undefined;
   }
   override remove(shape: Shape): void {
     if (shape === this.part('rect') || shape === this.part('label'))
@@ -41,6 +58,7 @@ export class Box extends Group {
   override clone(): Box {
     const result = new Box(this.id, this.presentation());
     for (const child of this.children) result.insert(child.clone());
+    result.#layout = this.#layout;
     return result;
   }
 }
