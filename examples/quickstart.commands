@@ -1,0 +1,9 @@
+init
+create box n1 120 100 160 60 "开始"
+save step.svg
+set n1 label "准备发布"
+tree
+undo
+tree
+stats
+titles

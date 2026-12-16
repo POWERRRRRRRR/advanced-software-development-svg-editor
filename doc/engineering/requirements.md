@@ -64,3 +64,5 @@ v0.2.0 候选 d6209fa 在 Node 22/24 干净检出通过 71 项检查及编译入
 ## Phase 2 追踪
 
 A.1–3 → vscode/src、tests/outline.test.ts 和 [实测](../vscode.md)。CLI §1–6 → [清单、决策和回放](../README.md)，§7 → docs/metrics 和 scripts/Proof.ts。
+
+§6 独立示例补充。配置装配额外验证第三方包形态，示例与默认五个包隔离。见 [演示配置](../../examples/demo.config.json) 和 [测试](../../tests/external.test.ts)。

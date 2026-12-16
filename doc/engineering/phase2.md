@@ -47,3 +47,7 @@ P2-07 · §4 复合图形保护。Box 在子树装配后记录原有布局，避
 ## P2-08 · 装配边界
 
 PluginResolver 解析入口及清单，PluginLoader 读配置与求值，Activation 驱动激活，RegistrationBatch 负责每个包的暂存、校验和发布。若插件捕获自己的无效注册错误，仍拒绝整批。tests/loader.test.ts 覆盖这一场景。对上述文件用 ESLint 的 complexity 规则逐函数检查，p2 版本两文件最高 13，拆分后四文件最高 9。这与 metrics 按文件累加的指标口径不同。
+
+## P2-09 · 仓库外插件演示
+
+examples/titles 是本项目编写的独立 JavaScript 示例包。tests/external.test.ts 将它复制到仓库外，用另一工作目录启动 CLI，仅切换配置验证注册、选项、帮助、禁用和历史。npm run demo 调用真实进程并在临时目录内演示。该示例不加入默认插件列表。

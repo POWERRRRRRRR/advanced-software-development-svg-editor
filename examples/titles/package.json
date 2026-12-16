@@ -1,0 +1,11 @@
+{
+  "name": "svg-example-titles",
+  "private": true,
+  "type": "module",
+  "main": "./TitlesCommand.js",
+  "contributes": {
+    "commands": [
+      "titles"
+    ]
+  }
+}
