@@ -7,7 +7,9 @@ package "Composition" {
  [Main] --> [CodePlugins] : A
  [Main] --> [PluginLoader] : B
  [CodePlugins] --> [PluginLoader] : typed import
- [PluginLoader] --> [Activation] : stage / validate / publish
+ [PluginLoader] --> [PluginResolver] : locate entry and manifest
+ [PluginLoader] --> [Activation] : activate
+ [Activation] --> [RegistrationBatch] : stage / validate / publish
 }
 package "CLI core" {
  [Factories] --> [Command / ShapeProvider]
@@ -23,7 +25,7 @@ package "CLI core" {
 }
 [Main] --> [CliController]
 [Builtins] --> [Registry]
-[Activation] --> [Registry]
+[RegistrationBatch] --> [Registry]
 package "Optional packages" {
  [stats / dir] ..|> [Command / ShapeProvider] : Command
  [dir command] --> [Directory]

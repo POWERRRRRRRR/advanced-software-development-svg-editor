@@ -2,6 +2,8 @@
 
 [原 GitHub 仓库](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor) · Phase 1 标签为 `final`，本阶段交付标签为 `p2`。
 
+**第一次阅读可先看 [项目导读](start-here.md)。** 这里集中提供接口、决策、历史与验收证据。文中指向相对路径的链接以所在分支为准，原始交付材料可从 [p2 快照](https://github.com/POWERRRRRRRR/advanced-software-development-lab1-svg-editor/tree/p2/doc) 阅读。
+
 本阶段把“给已有编辑器增加一项能力”拆成两个可复查的实验。先在 VS Code 里实现 SVG 导航，再让自己的 CLI 成为可以装载插件的宿主。[原版报告](phase1.md) 和 [Phase 1 原题](../phase_cli_1.md) 保留用于对照。
 
 ## 先运行一次

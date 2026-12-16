@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cp, mkdtemp, mkdir, rm, writeFile, readdir } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, rm, writeFile, readdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
@@ -51,5 +51,10 @@ test('New reader walkthrough runs the real CLI without leaving a file in the wor
   assert.match(result.stdout, /g#n1 \(box\) \*/);
   assert.match(result.stdout, /box#n1 label restored: "开始"\nsvg \(800x600\)\n└── g#n1 \(box\)\n/);
   assert.match(result.stdout, /rect: 1  text: 1  \(total 2, containers 1\)\n• n1-label = "开始"/);
+  const guide = await readFile('doc/start-here.md', 'utf8');
+  const blocks = [...guide.matchAll(/```text\n([\s\S]*?)```/g)].map((match) => match[1]!);
+  assert.equal(blocks.length, 4);
+  assert.equal(blocks[0]! + blocks[2]!, await readFile('examples/quickstart.commands', 'utf8'));
+  for (const output of [blocks[1]!, blocks[3]!]) assert.ok(result.stdout.includes(output), output);
   assert.deepEqual(await readdir(cwd), []);
 });
