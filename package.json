@@ -10,25 +10,29 @@
   "scripts": {
     "preview": "tsx src/bootstrap/Main.ts --preview",
     "cli": "tsx src/bootstrap/Main.ts",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && npm run build:editor",
     "start": "node dist/bootstrap/Main.js",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests scripts --no-error-on-unmatched-pattern",
+    "lint": "eslint src vscode/src tests scripts --no-error-on-unmatched-pattern",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "tsx --test tests/*.test.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
     "benchmark": "node --expose-gc --import tsx scripts/Benchmark.ts",
     "visual:check": "tsx scripts/VisualCheck.ts",
-    "release:check": "tsx scripts/ReleaseCheck.ts"
+    "release:check": "tsx scripts/ReleaseCheck.ts",
+    "build:editor": "esbuild vscode/src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=vscode/dist/extension.cjs"
   },
   "dependencies": {
     "fast-xml-parser": "5.11.2"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
+    "@types/vscode": "1.100.0",
+    "esbuild": "0.27.7",
     "eslint": "10.13.0",
     "prettier": "3.9.10",
+    "saxes": "6.0.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.0"

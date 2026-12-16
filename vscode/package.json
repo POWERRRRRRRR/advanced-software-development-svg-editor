@@ -1,0 +1,14 @@
+{
+  "name": "svg-source-outline",
+  "displayName": "SVG Source Outline",
+  "publisher": "lab-svg",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.cjs"
+}
