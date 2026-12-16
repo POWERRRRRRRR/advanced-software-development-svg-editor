@@ -1,20 +1,19 @@
 # 高级软件开发技术 · SVG 编辑器入门
 
-**先记住一句话。我们给 VS Code 写了一个 SVG 导航插件，又让自己写的 SVG 编辑器也能装插件。**
+## 这次作业要求我们做什么？
 
-SVG 是用文本描述的矢量图。比如流程图里的一个“开始”节点，文件里可能有一个矩形、一段文字，外面还有把它们放在一起的分组。同一个节点，在写代码的人、画图的人和扩展编辑器的人眼中，各有一个问题。
+Lab1 里，我们写了一个命令行编辑器，可以创建图形、修改属性、读写 SVG 文件，还可以撤销和重做。到了第二阶段，老师要求我们做两件事。
 
-| 谁在用           | 想做什么                         | 我们交付了什么                                       |
-| ---------------- | -------------------------------- | ---------------------------------------------------- |
-| 看 SVG 源码的人  | 找到“开始”对应的那几行           | VS Code 文件标记、可点击的大纲                       |
-| 画流程图的人     | 把矩形和标题当作一个节点编辑     | 在终端创建、移动和修改 `box`，支持保存与撤销         |
-| 下一个写插件的人 | 加命令或新图形，尽量少动已有代码 | 四个扩展接口、两种安装方式，以及能单独拿走的示例插件 |
+1. 给 VS Code 写一个扩展。用户要能在文件列表里认出 SVG 文件，也能从大纲跳到某个图形的源码。
+2. 改造 Lab1 的编辑器。以后别人想增加图形或命令时，应该能单独写一个插件，沿用原来的编辑器内核。
 
-这是小组作业的前两部分。第三部分的 DeepSeek Harness 插件在另一个仓库里。想先体验成果，可以直接运行第一节的演示。想接手开发，再看第三、四节。
+这两部分的代码都在本仓库里。小组作业的第三部分是 DeepSeek Harness 插件，我们在另一个仓库里开发。
 
-## 1 · 用一个节点看懂编辑器
+下面用一个流程图节点说明我们做了哪些改动。SVG 用文本描述图形。在图上，你看到的是一个写着“开始”的方框。在文件里，矩形和文字是两个独立的元素。我们写了一个叫 `box` 的插件，把它们放进同一个分组。这样，移动节点时只需要指定分组的名字，矩形和文字就会一起移动。
 
-已经打开开发分支的同学直接在仓库根目录运行 `npm ci` 和 `npm run demo`。第一次下载请用下面的命令，需安装 Git 和 Node.js 22.13 以上版本，推荐 24。
+## 1. 创建节点，改标题，再撤销
+
+请先安装 Git 和 Node.js，Node.js 至少需要 22.13，推荐使用 24。第一次下载项目时，在终端里依次执行以下命令。如果已经在 `feat/phase2-svg` 分支的仓库根目录里，只需执行最后两行。
 
 ```sh
 git clone --branch feat/phase2-svg https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor.git
@@ -23,9 +22,11 @@ npm ci
 npm run demo
 ```
 
-演示会自动执行 [9 行命令](../examples/quickstart.commands)。它在临时目录保存文件，退出后自动清理。想手动试，可以用 `npm run cli -- --config examples/demo.config.json` 启动命令行编辑器（CLI）。手动运行时，`save` 会写入当前目录，请选用空闲文件名。
+`npm run demo` 会在临时目录里自动执行[下面这 9 条命令](../examples/quickstart.commands)，结束后清理临时文件。你可以直接对照下文看输出。
 
-**先创建并保存一个节点，再改标题。** 这里的 n1 是节点名，120 和 100 是左上角坐标，160 和 60 是宽高。
+如果想自己逐条输入，请先运行 `npm run cli -- --config examples/demo.config.json`。手动执行 `save step.svg` 会把文件写到当前目录。如果这里已有同名文件，请换一个文件名，以免覆盖。
+
+### 第一次查看图形结构
 
 ```text
 init
@@ -35,7 +36,9 @@ set n1 label "准备发布"
 tree
 ```
 
-第一次看树，重点找星号。
+`init` 新建一张空白画布。第二条命令创建一个名叫 `n1` 的节点，矩形左上角在 `(120, 100)`，宽 160，高 60，标题是“开始”。我们先保存文件，再把标题改为“准备发布”。此时，文件里仍然是“开始”，编辑器里已经是“准备发布”。
+
+输入 `tree` 可以看到画布里的图形和它们的分组关系。
 
 ```text
 svg (800x600) *
@@ -44,9 +47,9 @@ svg (800x600) *
     └── text#n1-label (140,135) "准备发布" *
 ```
 
-`g` 是分组，`rect` 是矩形，`text` 是文字。`(box)` 表示编辑器认识这种组合。文字改过了，矩形没动，所以只有文字和它的祖先带星号。
+`g#n1` 是分组，下面的 `rect` 和 `text` 分别是矩形和文字。每行末尾的星号表示这一项或它下面的内容与上次保存时不同。我们只改了文字，所以文字、分组和画布三行都有星号，矩形那一行没有。
 
-**接着撤销，看看哪些信息留下了。**
+### 撤销后，为什么还有 `(box)`？
 
 ```text
 undo
@@ -55,65 +58,80 @@ stats
 titles
 ```
 
-标题恢复为“开始”，星号全部消失，`(box)` 还在。星号记录内容和保存点之间的差异，类型标记说明节点是什么。最后两行能确认图里有一个矩形、一个文字元素和一个容器，标题已经恢复。
+执行 `undo` 后再查看结构树，标题已经恢复成“开始”，星号也都消失了。`(box)` 仍然显示，因为它标明的是分组类型。撤销改标题这一步，并没有改变分组类型。
+
+最后两条命令的输出如下。
 
 ```text
 rect: 1  text: 1  (total 2, containers 1)
 • n1-label = "开始"
 ```
 
-其中 `titles` 只在演示配置里启用。运行普通的 `npm run cli` 时看不到这条命令，这是验证插件可独立启停的最小实验。
+`stats` 把矩形和文字分别计为一个图形，把它们所属的分组计为一个容器。最外层的画布不参与计数。`titles` 列出图中的文字元素及其内容。这里仅有一个文字元素，它的 ID 是 `n1-label`，内容是“开始”。
 
-## 2 · 回到源码，点一次就找到图形
+## 2. 在 VS Code 里找到图形对应的源码
 
-用 VS Code 打开**仓库根目录**，按 F5，选择 **SVG · Explorer + Outline**。在新窗口用文本编辑器打开 [example.svg](../vscode/demo/example.svg)，展开左下角 Outline。
+这一步用仓库自带的 [example.svg](../vscode/demo/example.svg)。它和刚才创建的文件不同，里面有一个 ID 为 `start` 的矩形。
 
-1. 看文件列表。只有 example.svg 旁边有 `[]`，旁边的 notes.txt 和 folder.svg 目录都没有。
-2. 点 `rect#start`。光标跳到第 3 行第 6 列。没有 id 的文字节点只显示 `text`。
-3. 把 `start` 改成 `begin`，大纲会跟着变化。删去最后一个闭合符号，大纲暂时清空。撤销后恢复。
+1. 用 VS Code 打开仓库根目录，按 F5，选择 **SVG · Explorer + Outline**。新窗口的文件列表里，`example.svg` 右侧有 `[]` 标记。普通文件 `notes.txt` 和目录 `folder.svg` 旁边都没有这个标记。
+2. 打开 `example.svg`。如果看到的是图片，右键单击编辑器标签页，选择“重新打开编辑器方式”，再选“文本编辑器”。
+3. 展开资源管理器下方的“大纲”（Outline），单击 `rect#start`。光标会跳到第 3 行第 6 列，正好是 `rect` 的第一个字母。第 5 行的 `text` 元素没有 ID，所以大纲里只显示 `text`。
+4. 把矩形的 ID 从 `start` 改成 `begin`。即使没有保存，大纲中也能看到 `rect#begin`。删掉文件末尾 `</svg>` 的右尖括号，大纲会暂时清空。按 Ctrl+Z 补回右尖括号，大纲就会恢复。
 
-[查看实际跳转截图](images/go.png) · [打开完整演示与异常恢复记录](vscode.md)
+[查看跳转截图](images/go.png) · [查看扩展的实现和测试过程](vscode.md)
 
-VS Code 负责画界面、检测编辑和响应点击。我们的[扩展](../vscode/src/extension.ts)告诉它哪些文件需要标记、文档里有哪些元素、每个元素在原文哪里。CLI 导入时会给无名图形补 id，又会把几何变换合并到坐标中，原文位置会丢失。因此扩展直接解析编辑器中的文本。
+## 3. 终端里的一条命令是怎么执行的？
 
-## 3 · 一条 set 命令背后发生了什么
+以 `set n1 label "准备发布"` 为例。Lab1 已经有 `set` 命令，当时只能修改图形本身支持的属性。现在要修改的是节点 `n1` 的标题，实际写入的位置却是它下面的文字元素 `n1-label`。这个对应关系由 `box` 插件定义。
 
-Lab1 原来就能画六种图形、保存 SVG 和撤销。第二阶段的新要求是让新增功能能从外部接入。以刚才那句 `set n1 label "准备发布"` 为例，命令本身是旧功能，解释 `label` 的规则由新插件提供。
+1. [EditorSession.edit](../src/application/EditorSession.ts) 先复制当前文档。接下来的修改都在这份副本上进行。
+2. [SetCommand.apply](../src/application/commands/SetCommand.ts) 找到 `n1`，检查哪些插件能处理这种图形的 `label` 属性。
+3. 在默认配置下，只有 [BoxAttributes.apply](../src/plugins/box/BoxAttributes.ts) 负责这项修改。它把“准备发布”写入 `n1-label`。
+4. 编辑器检查整份副本。检查通过后，编辑器才用副本替换当前文档，并记录这次修改。这样，用户只需执行一次 `undo` 就能恢复原来的标题。
+
+下图也列出了其他情况。例如，如果两个插件都定义了同一个属性的修改规则，编辑器会报错，原来的内容保持不变。
 
 ```mermaid
 flowchart TD
-    A["用户输入 set n1 label"] --> B["编辑器复制文档，定位 n1"]
-    B --> C{"有几个处理器愿意接手？"}
-    C -->|没有| D["按原图形的属性规则处理"]
-    C -->|一个| E["box 插件把标题写入内部文字"]
-    C -->|多个| F["拒绝本次操作，保留原文档和历史"]
-    D --> G{"修改和整树校验都成功？"}
+    A["输入 set 命令"] --> B["复制文档，在副本中查找目标图形"]
+    B --> C{"有几个处理器支持这个属性？"}
+    C -->|没有| D["按图形原有的属性规则修改"]
+    C -->|一个| E["调用该处理器修改属性"]
+    C -->|多个| F["报错，保留原文档和编辑历史"]
+    D --> G{"修改和文档检查是否都成功？"}
     E --> G
-    G -->|是| H["提交草稿，记作一次撤销"]
+    G -->|是| H["替换当前文档，记录一次编辑"]
     G -->|否| F
 ```
 
-想顺着代码看，依次打开 [EditorSession.edit](../src/application/EditorSession.ts)、[SetCommand.apply](../src/application/commands/SetCommand.ts)、[BoxAttributes.apply](../src/plugins/box/BoxAttributes.ts)。框架负责准备草稿、提交和回滚，插件只描述标题或背景色怎么改。即使处理器改到一半抛错，原文档和重做记录也会保留。
+### 开发新插件时要实现哪个接口？
 
-| 扩展接口         | 它回答的问题                 | 在哪里能看到                                                                                                           |
-| ---------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| ShapeProvider    | 如何创建图形、从文件恢复它？ | [box](../src/plugins/box/BoxProvider.ts) 创建矩形与文字。禁用时读回为普通分组                                          |
-| Command          | 用户可以输入什么命令？       | [stats](../src/plugins/stats/StatsCommand.ts) 统计图形，[dir](../src/plugins/dir/DirCommand.ts) 通过适配器列出当前目录 |
-| AttributeHandler | 一个属性应该改到哪里？       | [box 的属性规则](../src/plugins/box/BoxAttributes.ts) 将 fill 交给矩形、label 交给文字                                 |
-| TreeDecorator    | 树的这一行该补什么说明？     | [类型标签](../src/plugins/box-tag/BoxTag.ts) 和 [未保存星号](../src/plugins/modified-star/ModifiedStar.ts) 各自决定    |
+| 你要增加的功能               | 接口               | 可以参考的代码                                                                                                                         |
+| ---------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 创建新图形，或从文件中恢复它 | `ShapeProvider`    | [BoxProvider](../src/plugins/box/BoxProvider.ts) 创建带标题的矩形框                                                                    |
+| 增加终端命令                 | `Command`          | [stats](../src/plugins/stats/StatsCommand.ts) 统计图形，[dir](../src/plugins/dir/DirCommand.ts) 列出当前目录的内容                     |
+| 定义某种图形的属性怎么改     | `AttributeHandler` | [BoxAttributes](../src/plugins/box/BoxAttributes.ts) 修改矩形填色或标题文字                                                            |
+| 在结构树的行尾增加标记       | `TreeDecorator`    | [BoxTag](../src/plugins/box-tag/BoxTag.ts) 标注分组类型，[ModifiedStar](../src/plugins/modified-star/ModifiedStar.ts) 标出未保存的修改 |
 
-## 4 · 怎么证明插件真的能独立工作
+## 4. 如何确认一条命令来自插件？
 
-打开 [示例包](../examples/titles/TitlesCommand.js)。它没有导入编辑器源码。它在 [package.json](../examples/titles/package.json) 里声明命令名，激活时注册同名命令，执行时从当前文档读取所有文字。最后一行输出开头的圆点来自 [演示配置](../examples/demo.config.json) 的 prefix 选项。可以改成自己的前缀，再运行演示。
+前面用过的 `titles` 是我们为演示单独写的命令。可以分别用下面两种方式启动编辑器，输入 `help`，对比命令列表。按 Ctrl+C 退出第一次会话后，再启动第二次。
 
-老师还要求同一批功能能用两种方式加载。A 在 [启动代码](../src/bootstrap/CodePlugins.ts) 选择插件，B 在 [配置文件](../plugins.config.json) 列出插件。两者共用同一组接口和校验规则。团队可以按下面的问题分工复核。
+| 在终端中运行                                        | 输入 `help` 后的结果                                |
+| --------------------------------------------------- | --------------------------------------------------- |
+| `npm run cli`                                       | 默认配置中没有 `titles`，命令列表里也没有它         |
+| `npm run cli -- --config examples/demo.config.json` | 演示配置额外加载了 `titles`，命令列表里会多出这一行 |
 
-| 想核实什么                 | 在仓库根目录运行                | 通过时看到什么                                             |
-| -------------------------- | ------------------------------- | ---------------------------------------------------------- |
-| 原有功能还能用吗？         | `npm run check`                 | 类型、规范、测试、构建、回放全部成功。包含与旧版逐字节比对 |
-| 两种装配有差别吗？         | 完成构建后运行 `npm run replay` | base、flow、box、commands 四行 OK                          |
-| 接入插件时偷偷改了内核吗？ | 完整克隆后运行 `npm run proof`  | 五对提交分别通过路径和插件内容检查                         |
+这个插件只有两个文件。我们在 [package.json](../examples/titles/package.json) 里声明命令名，在 [TitlesCommand.js](../examples/titles/TitlesCommand.js) 里注册命令并编写查询逻辑。你还可以把[演示配置](../examples/demo.config.json)中的 `prefix` 从 `"• "` 改为 `"标题 "`，再运行 `npm run demo`。最后一行会变成 `标题 n1-label = "开始"`。这个改动只涉及配置文件。
 
-**版本边界。** [final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是最初作业，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是课程交付快照。当前分支另外加入了演示包、局部几何保护和更严格的注册回滚。两个历史标签都保留原样。命令行编辑器只支持课程定义的 SVG 子集，任意网页 SVG 可能含有不支持的路径或样式。
+## 怎么核对作业要求？
 
-[继续看验收报告与设计决策](README.md) · [查看代码规模如何变化](../docs/metrics/README.md) · [返回项目首页](../README.md)
+老师要求我们用两种方式加载同一组插件。方式 A 由开发者在[启动代码](../src/bootstrap/CodePlugins.ts)里指定插件，方式 B 由使用者在[配置文件](../plugins.config.json)里选择插件。两种方式下输入相同的命令，输出应该完全一致。
+
+- 运行 `npm run check`，检查代码、执行测试并构建项目。最后会自动回放四组命令。测试也会把基础会话的结果与 Lab1 原版逐字节比较。
+- 构建后，运行 `npm run replay` 可以单独比较两种加载方式的输出。四组都通过时，`base`、`flow`、`box` 和 `commands` 后面都会显示 `OK`。
+- 在保留完整 Git 历史的仓库里运行 `npm run proof`，可以检查我们分别接入五个插件时改了哪些文件。每个插件都有两次独立提交，分别对应方式 A 和方式 B。
+
+[final](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/final) 是 Lab1 原版，[p2](https://github.com/POWERRRRRRRR/advanced-software-development-svg-editor/tree/p2) 是第二阶段的课程交付版。我们在交付后才加入本页的演示、`titles` 示例插件、对矩形和文字位置的保护，以及更严格的插件注册检查。复现本页操作时请使用 `feat/phase2-svg` 分支。
+
+[课程验收报告与设计决策](README.md) · [代码规模与复杂度](../docs/metrics/README.md) · [项目首页与 SVG 支持范围](../README.md)
