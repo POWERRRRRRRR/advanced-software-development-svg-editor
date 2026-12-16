@@ -9,7 +9,7 @@ Lab1 里，我们写了一个命令行编辑器，可以创建图形、修改属
 
 这两部分的代码都在本仓库里。小组作业的第三部分是 DeepSeek Harness 插件，我们在另一个仓库里开发。
 
-下面用一个流程图节点说明我们做了哪些改动。SVG 用文本描述图形。在图上，你看到的是一个写着“开始”的方框。在文件里，矩形和文字是两个独立的元素。我们写了一个叫 `box` 的插件，把它们放进同一个分组。这样，移动节点时只需要指定分组的名字，矩形和文字就会一起移动。
+下面用一个流程图节点说明我们做了哪些改动。SVG 用文本描述图形。你在图上看到一个写着“开始”的方框，打开文件却能看到两个元素，一个表示矩形，另一个表示文字。我们写了一个叫 `box` 的插件，把它们放进同一个分组。要把节点 `n1` 向右移动 80 个单位，输入 `move n1 80 0` 就可以同时移动矩形和文字。
 
 ## 1. 创建节点，改标题，再撤销
 
@@ -78,7 +78,7 @@ rect: 1  text: 1  (total 2, containers 1)
 3. 展开资源管理器下方的“大纲”（Outline），单击 `rect#start`。光标会跳到第 3 行第 6 列，正好是 `rect` 的第一个字母。第 5 行的 `text` 元素没有 ID，所以大纲里只显示 `text`。
 4. 把矩形的 ID 从 `start` 改成 `begin`。即使没有保存，大纲中也能看到 `rect#begin`。删掉文件末尾 `</svg>` 的右尖括号，大纲会暂时清空。按 Ctrl+Z 补回右尖括号，大纲就会恢复。
 
-[查看跳转截图](images/go.png) · [查看扩展的实现和测试过程](vscode.md)
+[跳转截图](images/go.png) · [扩展源码](../vscode/src/extension.ts) · [实现和测试过程](vscode.md)
 
 ## 3. 终端里的一条命令是怎么执行的？
 
@@ -86,7 +86,7 @@ rect: 1  text: 1  (total 2, containers 1)
 
 1. [EditorSession.edit](../src/application/EditorSession.ts) 先复制当前文档。接下来的修改都在这份副本上进行。
 2. [SetCommand.apply](../src/application/commands/SetCommand.ts) 找到 `n1`，检查哪些插件能处理这种图形的 `label` 属性。
-3. 在默认配置下，只有 [BoxAttributes.apply](../src/plugins/box/BoxAttributes.ts) 负责这项修改。它把“准备发布”写入 `n1-label`。
+3. 默认配置中只有 `box` 插件处理这个属性。编辑器调用 [BoxAttributes.apply](../src/plugins/box/BoxAttributes.ts)，把“准备发布”写入 `n1-label`。
 4. 编辑器检查整份副本。检查通过后，编辑器才用副本替换当前文档，并记录这次修改。这样，用户只需执行一次 `undo` 就能恢复原来的标题。
 
 下图也列出了其他情况。例如，如果两个插件都定义了同一个属性的修改规则，编辑器会报错，原来的内容保持不变。
