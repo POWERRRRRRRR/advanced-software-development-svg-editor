@@ -1,0 +1,18 @@
+@startuml
+title Phase 1 · final
+left to right direction
+skinparam componentStyle rectangle
+[Main] --> [REPL / CliController]
+[REPL / CliController] --> [CommandFactory]
+[CommandFactory] --> [19 concrete commands] : constructs
+[19 concrete commands] --> [EditorSession]
+[19 concrete commands] --> [ShapeFactory] : create
+[ShapeFactory] --> [Six concrete shapes] : definitions
+[EditorSession] --> [DocumentPresenter]
+[TreePresenter] ..|> [DocumentPresenter]
+[EditorSession] --> [DocumentRepository]
+[FileDocumentRepository] ..|> [DocumentRepository]
+[FileDocumentRepository] --> [SvgCodec]
+[SvgCodec] --> [ShapeFactory] : read
+[EditorSession] --> [History / SvgDocument]
+@enduml

@@ -98,3 +98,7 @@ EditorSession 的只读 revision 在成功 init/read/resize/edit/undo/redo 后�
 ## 发布后 clear 显示意图（ADR-007）
 
 CommandFactory 注册 ClearCommand；Command 的 clearsDisplay 默认为 false，ClearCommand 通过多态覆写为 true。控制器仅在零参数校验成功后返回显示意图，Repl 仅在交互模式执行 ANSI 清屏并恢复提示符。Main 以 stdin/stdout 均为 TTY 判断交互模式，避免重定向输出被清屏码污染。ClearCommand 不接触 EditorSession，故不会更改文件路径、文档版本和历史，也不会触发预览内容更新。没有新增工厂以外的命令名称判断，核心不依赖终端 IO。
+
+## Phase 2 变更
+
+原图适用于历史基线。新增的注册表、公开契约、装配根和适配器依赖见 [Phase 2 模块图](after.puml)。

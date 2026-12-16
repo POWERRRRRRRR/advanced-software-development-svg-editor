@@ -60,3 +60,7 @@ v0.2.0 候选 d6209fa 在 Node 22/24 干净检出通过 71 项检查及编译入
 ## REQ-17：公开仓库说明与交付审查（2026-10-28）
 
 用户已将仓库设为 PUBLIC。本次更新当前访问说明，修正 REQ-12 将“私有”误列为附件要求的表述；课程原文只要求远端仓库。检查跟踪/忽略/历史文件，保留工程证据与原文，剔除可删除的系统缓存，补充本地产物忽略；新建 v0.2.1，不移动已有标签。清单与实际验证见 [公开发布审查](publication-audit.md)。
+
+## Phase 2 追踪
+
+A.1–3 → vscode/src、tests/outline.test.ts 和 [实测](../vscode.md)。CLI §1–6 → [清单、决策和回放](../README.md)，§7 → docs/metrics 和 scripts/Proof.ts。

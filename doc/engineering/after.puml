@@ -1,0 +1,37 @@
+@startuml
+title Phase 2 · dependencies and installation
+left to right direction
+skinparam componentStyle rectangle
+package "Composition" {
+ [Main] --> [Builtins]
+ [Main] --> [CodePlugins] : A
+ [Main] --> [PluginLoader] : B
+ [CodePlugins] --> [PluginLoader] : typed import
+ [PluginLoader] --> [Activation] : stage / validate / publish
+}
+package "CLI core" {
+ [Factories] --> [Command / ShapeProvider]
+ [SetCommand] --> [AttributeHandler]
+ [TreePresenter] --> [TreeDecorator]
+ [EditorSession] --> [History / SvgDocument]
+ [CliController] --> [Factories]
+ [SvgCodec] --> [Factories]
+ [Registry] --> [Command / ShapeProvider]
+ [Registry] --> [AttributeHandler]
+ [Registry] --> [TreeDecorator]
+ [Public API]
+}
+[Main] --> [CliController]
+[Builtins] --> [Registry]
+[Activation] --> [Registry]
+package "Optional packages" {
+ [stats / dir] ..|> [Command / ShapeProvider] : Command
+ [dir command] --> [Directory]
+ [NodeDirectory] ..|> [Directory]
+ [NodeDirectory] --> [node:fs]
+ [box] ..|> [Command / ShapeProvider] : ShapeProvider
+ [box] ..|> [AttributeHandler]
+ [modified-star / box-tag] ..|> [TreeDecorator]
+ [box] --> [Public API] : Group, Rect, Text
+}
+@enduml
