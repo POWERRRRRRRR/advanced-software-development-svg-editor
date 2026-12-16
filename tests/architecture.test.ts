@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
-import { basename, dirname, relative, resolve } from 'node:path';
+import { basename, dirname, relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 import ts from 'typescript';
 
@@ -24,7 +24,7 @@ class ArchitectureAudit {
       bootstrap: ['domain', 'application', 'adapters', 'bootstrap'],
     };
     for (const path of await this.files('src')) {
-      const layer = relative(resolve('src'), path).split('/')[0]!;
+      const layer = relative(resolve('src'), path).split(sep)[0]!;
       const file = ts.createSourceFile(
         path,
         await readFile(path, 'utf8'),
@@ -41,7 +41,7 @@ class ArchitectureAudit {
           const specifier = node.moduleSpecifier.text;
           if (specifier.startsWith('.')) {
             const target = relative(resolve('src'), resolve(dirname(path), specifier)).split(
-              '/',
+              sep,
             )[0]!;
             assert.ok(permitted[layer]?.includes(target), `${layer} -> ${target}: ${path}`);
           } else if (layer === 'domain' || layer === 'application') {

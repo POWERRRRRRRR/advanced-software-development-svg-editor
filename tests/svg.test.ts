@@ -170,6 +170,7 @@ test('files: atomic replacement, mode preservation, failed rename/write and clea
   const destination = join(directory, 'existing.svg');
   await writeFile(destination, 'original');
   await chmod(destination, 0o640);
+  const originalMode = (await stat(destination)).mode & 0o777;
   const document = new SvgDocument();
   document.add(new ShapeFactory().fromArguments('rect', 'r', ['1', '2', '3', '4']));
   for (const files of [new RenameFailure(), new PartialWriteFailure()]) {
@@ -181,7 +182,7 @@ test('files: atomic replacement, mode preservation, failed rename/write and clea
   const repository = new FileDocumentRepository();
   await repository.write(destination, document);
   assert.equal((await repository.read(destination)).document.count, 1);
-  assert.equal((await stat(destination)).mode & 0o777, 0o640);
+  assert.equal((await stat(destination)).mode & 0o777, originalMode);
   await assert.rejects(
     repository.write(join(directory, 'missing', 'a.svg'), document),
     /cannot write file/,
@@ -273,7 +274,14 @@ test('files: saving over a symlink is rejected without replacing the link or tar
   const target = join(directory, 'target.svg');
   const link = join(directory, 'link.svg');
   await writeFile(target, 'original');
-  await symlink(target, link);
+  try {
+    await symlink(target, link);
+  } catch (error) {
+    if (process.platform !== 'win32' || (error as NodeJS.ErrnoException).code !== 'EPERM')
+      throw error;
+    // Junctions exercise the same lstat guard without the CreateSymbolicLink privilege.
+    await symlink(directory, link, 'junction');
+  }
   await assert.rejects(
     new FileDocumentRepository().write(link, new SvgDocument()),
     /cannot write file/,
