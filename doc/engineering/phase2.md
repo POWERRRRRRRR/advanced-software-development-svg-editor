@@ -23,3 +23,7 @@ Windows 修复后 71/71。A.1–3 的调用关系、基线观察、文件对照�
 ## P2-03 · §3–4 复合图形
 
 BoxProvider 参与创建及 SVG 读回，Box 维护子部件，BoxAttributes 使用会话的草稿事务。tests/box.test.ts 独立加载该包，另用未装插件的会话核对降级。冲突、先写后抛与多部件事务都使用可控替身。
+
+## P2-04a · §5 类型标签
+
+仅检查公开 kind，不依赖复合图形包。tests/box-tag.test.ts 用替身和未加载 box 的会话检查标签。

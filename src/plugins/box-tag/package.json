@@ -1,0 +1,11 @@
+{
+  "name": "@svgframe/box-tag",
+  "type": "module",
+  "main": "../../../dist/plugins/box-tag/index.js",
+  "source": "./index.ts",
+  "contributes": {
+    "decorators": [
+      "box-type-label"
+    ]
+  }
+}
