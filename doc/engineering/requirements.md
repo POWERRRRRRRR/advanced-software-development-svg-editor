@@ -72,3 +72,5 @@ A.1–3 → vscode/src、tests/outline.test.ts 和 [实测](../vscode.md)。CLI 
 §3 至 §6 的[对照实验](../../scripts/Compare.ts)比较错误编辑后的撤销、两种装配方式及关闭插件后的另存结果。[自动化测试](../../tests/external.test.ts)还会检查演示能否保留用户目录中的同名文件。
 
 §7 的课程验收入口仍为 `p2`。当前对照实验使用 `v0.3.2`，分别保留[交付版](../../docs/metrics/delta.csv)和[发布版](../../docs/metrics/delta-current.csv)的度量。
+
+A.1 和 A.2 的文件标记与编辑效果见[大纲实测](../vscode.md)。§3 至 §5 的节点、属性和未保存标记可对照[改名](../experiments.md)与[改色](../README.md)两组操作。
