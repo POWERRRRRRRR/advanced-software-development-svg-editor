@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Group, type Shape } from '../src/application/Public.js';
+import { SvgDocument } from '../src/domain/SvgDocument.js';
 import { Host } from './Host.js';
 
 async function editor() {
@@ -126,4 +127,14 @@ test('An installed provider rejects a marker on the wrong element, an absent one
   const bare = await Host.with();
   assert.equal(bare.codec.decode(xml).document.find('r').kind, 'rect');
   assert.throws(() => active.codec.decode(xml), /invalid element: box/);
+});
+
+test('Moving a group or setting a built-in attribute only needs one draft', async (t) => {
+  const h = await editor();
+  const clone = t.mock.method(SvgDocument.prototype, 'clone');
+  for (const line of ['move item 2 3', 'set item fill blue']) {
+    const before = clone.mock.callCount();
+    assert.doesNotMatch(await h.run(line), /^error:/);
+    assert.equal(clone.mock.callCount() - before, 1);
+  }
 });

@@ -22,6 +22,7 @@ export class SetCommand extends EditCommand {
     });
     if (hits.length > 1) throw new Error('ambiguous attribute: ' + attribute);
     if (hits[0]) {
+      this.draftExposed = true;
       const result = hits[0].apply(shape, attribute!, value!);
       if (
         typeof result?.summary !== 'string' ||

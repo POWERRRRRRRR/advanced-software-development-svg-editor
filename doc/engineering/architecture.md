@@ -102,3 +102,5 @@ CommandFactory 注册 ClearCommand；Command 的 clearsDisplay 默认为 false�
 ## Phase 2 变更
 
 原图适用于历史基线。新增的注册表、公开契约、装配根和适配器依赖见 [Phase 2 模块图](after.puml)。
+
+编辑命令在草稿上执行。把插件提供的可变图形引入草稿，或把草稿节点交给外部处理器时，命令必须将 `draftExposed` 标为真。`EditCommand.capture` 会先隔离该草稿，再记录快照。会话与历史只共享内部快照，对外返回副本。图形的 `clone` 必须保持具体类型，并递归复制可变子部件。[设计与性能比较](phase2.md)

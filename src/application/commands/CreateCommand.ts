@@ -18,6 +18,7 @@ export class CreateCommand extends EditCommand {
       parentId = parameters.pop()!;
       parameters.pop();
     }
+    this.draftExposed = true;
     const shape = this.factory.fromArguments(type!, id!, parameters);
     document.add(shape, parentId);
     return `${shape.creation}${parentId === undefined ? '' : ` in g#${parentId}`}`;
