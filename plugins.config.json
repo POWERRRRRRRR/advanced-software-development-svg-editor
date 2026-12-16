@@ -8,6 +8,9 @@
     },
     {
       "module": "./src/plugins/box"
+    },
+    {
+      "module": "./src/plugins/box-tag"
     }
   ]
 }
