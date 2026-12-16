@@ -15,3 +15,7 @@ Windows 修复后 71/71。A.1–3 的调用关系、基线观察、文件对照�
 ## P2-02a · §2.1 stats
 
 独立包借助 elements 的先序结果统计，不检查具体容器名称。tests/stats.test.ts 检查首次出现顺序、空画布、帮助、参数和 undo/redo。tests/Host.ts 只为测试构造隔离会话。
+
+## P2-02b · §2.2 dir
+
+目录访问独立于 SVG，NodeDirectory 只读直接目录项并跳过特殊文件。tests/dir.test.ts 分离替身与真实目录测试。示例的 FILE 后只有一个空格，按正文明确约束，两种标记都使用两个。
