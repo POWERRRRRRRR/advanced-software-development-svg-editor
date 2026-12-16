@@ -1,0 +1,11 @@
+{
+  "name": "@svgframe/dir",
+  "type": "module",
+  "main": "../../../dist/plugins/dir/index.js",
+  "source": "./index.ts",
+  "contributes": {
+    "commands": [
+      "dir"
+    ]
+  }
+}
