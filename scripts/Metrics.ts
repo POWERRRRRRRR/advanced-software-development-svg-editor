@@ -54,6 +54,8 @@ class Metrics {
         ShapeFactory: rev === 'final' ? '按固定表创建及读回' : '按注册名创建及读回',
         CommandFactory: '分派命令',
         Activation: '检查并发布一批注册',
+        PluginResolver: '解析包名、目录与入口文件',
+        RegistrationBatch: '暂存、校验与原子发布插件贡献',
         PluginLoader: '解析配置与模块',
         Primitive: '按参数模式构造基本图形',
         Builtins: '注册内置图形与命令',
@@ -147,7 +149,18 @@ class Metrics {
       after = this.inspect(ref);
     const target = 'docs/metrics';
     mkdirSync(target, { recursive: true });
-    const lines = ['范围,final 行数,p2 行数,行数变化,final CC,p2 CC,CC 变化'];
+    const label = ref === 'p2' ? 'p2' : 'current';
+    const lines = [
+      [
+        '范围',
+        'final 行数',
+        label + ' 行数',
+        '行数变化',
+        'final CC',
+        label + ' CC',
+        'CC 变化',
+      ].join(','),
+    ];
     for (const role of ['内核', '装配处', '插件', 'CLI', 'VS Code']) {
       const totals = [before, after].map((files) =>
         files
@@ -157,17 +170,20 @@ class Metrics {
       const [a, b] = totals as [{ lines: number; cc: number }, { lines: number; cc: number }];
       lines.push([role, a.lines, b.lines, b.lines - a.lines, a.cc, b.cc, b.cc - a.cc].join(','));
     }
-    for (const [label, files] of [
+    for (const [name, files] of [
       ['final', before],
-      ['p2', after],
+      [label, after],
     ] as const) {
       writeFileSync(
-        target + '/' + label + '.csv',
+        target + '/' + name + '.csv',
         ['文件,分区,职责,物理行数,CC', ...files.map((f) => Object.values(f).join(','))].join('\n') +
           '\n',
       );
     }
-    writeFileSync(target + '/delta.csv', lines.join('\n') + '\n');
+    writeFileSync(
+      target + (label === 'p2' ? '/delta.csv' : '/delta-current.csv'),
+      lines.join('\n') + '\n',
+    );
     console.log(lines.join('\n'));
   }
 }

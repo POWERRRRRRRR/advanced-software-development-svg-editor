@@ -48,7 +48,7 @@ dir
 
 ### 扩展点清单
 
-接口见 [ShapeProvider](../src/domain/ShapeProvider.ts)、[Command](../src/application/Command.ts) 和 [Extensions](../src/application/Extensions.ts)。注册时 [Activation.install](../src/bootstrap/Activation.ts) 先检查类别、名称、必要方法和语法元数据。错误以 `error: plugin failed to activate` 报出并丢弃整个批次。下表列出调用期行为。
+接口见 [ShapeProvider](../src/domain/ShapeProvider.ts)、[Command](../src/application/Command.ts) 和 [Extensions](../src/application/Extensions.ts)。注册时 [Activation.install](../src/bootstrap/Activation.ts) 委托 [RegistrationBatch](../src/bootstrap/RegistrationBatch.ts) 检查类别、名称、必要方法和语法元数据。错误以 `error: plugin failed to activate` 报出并丢弃整个批次。下表列出调用期行为。
 
 | 接口和职责                                             | 调用位置                                                                                                                                                                | 实现                                                                                                                               | 未加载或违规                                                                                                                                  |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,7 +68,7 @@ node dist/bootstrap/Main.js --baseline
 ```
 
 - A 的 [CodePlugins.install](../src/bootstrap/CodePlugins.ts) 明确给出包、顺序和类型化导入函数。只在装配根接线，构建时可发现接口类型错误。单个导入的求值放在加载器的错误边界内。
-- B 默认读取仓库根的 [plugins.config.json](../plugins.config.json)。也可指定其他配置。相对路径以配置所在目录为准。Node 包名通过 createRequire(config).resolve 解析，再用文件 URL 动态导入。目录包用 package.json 的 main，缺省 index.js。开发命令 tsx 优先选 source，编译版指向 dist，两者使用同一份 TypeScript。保留仓库目录结构运行。新增纯 JS 包无需改动构建。
+- B 默认读取仓库根的 [plugins.config.json](../plugins.config.json)。也可指定其他配置。相对路径以配置所在目录为准。[PluginResolver](../src/bootstrap/PluginResolver.ts) 负责解析入口。Node 包名通过 createRequire(config).resolve 解析，再用文件 URL 动态导入。目录包用 package.json 的 main，缺省 index.js。开发命令 tsx 优先选 source，编译版指向 dist，两者使用同一份 TypeScript。保留仓库目录结构运行。新增纯 JS 包无需改动构建。
 - `--builtin` 仅加载内置命令和六种图形，包括维护版本的 clear。`--baseline` 使用相同的重构后实现，关闭可选插件、clear 并使用原版启动标识 0.1.0，便于直接比较完整字节流。该模式不调用旧二进制，也不改写结果。
 - [box.config.json](../examples/box.config.json) 仅装载 box 和类型标签，便于按 §6.1 B 演示。全量配置另显示未保存星号。原版的树行间隔和显式 stroke=black 保留，和题面排版示意有差别。
 
@@ -160,6 +160,6 @@ git diff c4533797^ c4533797 -- src ':(exclude)src/plugins/box'
 
 ### 成本、复查与限制
 
-[指标对照表](../docs/metrics/delta.csv) 由脚本生成。新增复杂度主要集中在装配校验和可选包，内核也承担事务和扩展契约的成本。这里用十个接入提交验证后续扩展的改动范围。提交差异不能替代行为验证，两者分别由 proof 和 replay 覆盖。VS Code 计数单列。
+[课程标签指标](../docs/metrics/delta.csv) 和 [当前分支指标](../docs/metrics/delta-current.csv) 由脚本分别生成。新增复杂度主要集中在装配校验和可选包，内核也承担事务和扩展契约的成本。这里用十个接入提交验证后续扩展的改动范围。提交差异不能替代行为验证，两者分别由 proof 和 replay 覆盖。VS Code 计数单列。
 
 AI 协作中逐项检查了建议。直接复用图形模型会丢失匿名元素与源位置，改用保留偏移的解析事件。最初尝试整段输入 XML 无法稳定复现实测，改用逐键编辑。静态导入的求值时机早于加载器异常边界，改为在回调内加载并加入异常测试。上述内容是开发自查与自动化证据，未宣称组员独立评审。VS Code 已实测 Windows 桌面宿主，其他编辑器、超大文件及第三方插件隔离没有验证。

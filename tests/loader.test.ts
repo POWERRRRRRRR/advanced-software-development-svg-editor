@@ -117,3 +117,22 @@ test('Code entry: skip disabled imports and contain evaluation exceptions', asyn
   assert.ok(editor.registry.commands.has('dir'));
   assert.ok(!editor.registry.commands.has('stats'));
 });
+
+test('A plugin catching a contract error cannot publish its earlier valid entries', async () => {
+  const editor = new Builtins();
+  const errors: string[] = [];
+  const loader = new PluginLoader(editor.registry, (line) => errors.push(line));
+  await loader.activation.install(
+    { name: 'caught', contributes: { decorators: ['first'] } },
+    {
+      activate(c) {
+        c.register('decorators', 'first', { prepare: () => () => '' });
+        assert.throws(() => c.register('commands', 'broken', {} as never), /invalid registration/);
+      },
+    },
+  );
+  assert.deepEqual(errors, [
+    'error: plugin failed to activate: caught (invalid registration: commands/broken)',
+  ]);
+  assert.equal(editor.registry.decorators.size, 0);
+});

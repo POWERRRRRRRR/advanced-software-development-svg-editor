@@ -24,4 +24,4 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run proof
-      - run: npm run metrics && git diff --exit-code -- docs/metrics
+      - run: npm run metrics -- p2 && npm run metrics && git diff --exit-code -- docs/metrics

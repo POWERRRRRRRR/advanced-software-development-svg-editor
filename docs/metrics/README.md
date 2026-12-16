@@ -1,6 +1,6 @@
 # 可复算的代码指标
 
-运行 npm run metrics -- p2 会从 Git 对象读取 final 和 p2 两个版本。开发中可传任意提交，默认 HEAD，目标列仍称 p2。提交指标所依据的版本与最后标签的源码树相同。用 git diff --exit-code -- docs/metrics 复核。需要完整历史和标签。
+在含标签的完整克隆中，运行 `npm run metrics -- p2` 生成 final 与已发布的 p2 对照。运行 `npm run metrics` 另行生成 final 与当前 HEAD 的对照（current.csv 和 delta-current.csv）。两者共用 final.csv，读取 Git 对象，不读取未提交源码。运行 `git diff --exit-code -- docs/metrics` 可验证结果。
 
 final.csv、p2.csv 为逐文件清单，delta.csv 汇总。仅计 src 下运行 TypeScript 源文件，bootstrap 属装配处，plugins 属插件，其余含适配器全部纳入内核，避免把搬移成本藏在分母外。VS Code 只计 vscode/src，独立列出。清单、测试、开发脚本、第三方包、编译产物不计入。内置图形实现仍计入内核。
 
